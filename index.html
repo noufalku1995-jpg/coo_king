@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coo_King — Menu & Direct WhatsApp Order</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #1e1b18;
+      --muted: #6b625b;
+      --accent: #b45309;
+      --accent-dark: #92400e;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --border: #e5ddd2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .top-bar {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand h1 { font-size: 1.35rem; color: var(--accent-dark); }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, input, textarea, button {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    button {
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+    }
+    button:hover { background: var(--accent-dark); }
+    button.secondary {
+      background: #eee7dc;
+      color: var(--ink);
+    }
+    button.wa-btn {
+      background: var(--wa);
+      color: #fff;
+    }
+    button.wa-btn:hover { background: var(--wa-dark); }
+    main { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+    .status-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e7f6ec;
+      color: #166534;
+      margin-bottom: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .dish-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dish-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f0e9df;
+    }
+    .price { font-weight: 700; color: var(--accent-dark); font-size: 1.05rem; }
+    .qty-row { display: flex; align-items: center; gap: 8px; }
+    .qty-row button { width: 34px; height: 34px; padding: 0; }
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      z-index: 30;
+    }
+    .cart-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 24px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .hidden { display: none; }
+    .rtl { direction: rtl; text-align: right; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <h1 id="appTitle">Coo_King</h1>
+        <p id="appSubtitle">Traditional Breakfast & Homemade Dishes — UAE</p>
+      </div>
+      <div class="controls">
+        <select id="langSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+          <option value="ml">മലയാളം</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+        <button class="secondary" id="adminToggleBtn" type="button">Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="syncStatus" class="status-pill">Syncing with Firebase (cooking-4ddbd)...</div>
+    <div id="menuGrid" class="grid"></div>
+
+    <section id="adminPanel" class="panel hidden">
+      <h2>Admin Menu Manager</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin-top:4px;">
+        Add or update dishes synced to Firebase Realtime Database.
+      </p>
+      <form id="dishForm" class="form-grid">
+        <input type="text" id="dishName" placeholder="Dish name (e.g. Rigag Combo)" required />
+        <input type="number" step="0.5" id="dishPrice" placeholder="Price (AED)" required />
+        <input type="url" id="dishImage" placeholder="Image URL (optional)" />
+        <input type="text" id="dishNotes" placeholder="Notes / customization" />
+        <button type="submit" id="saveDishBtn">Save Dish</button>
+      </form>
+      <div id="adminDishList" style="margin-top:14px;"></div>
+    </section>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-inner">
+      <div>
+        <strong id="cartSummary">Items: 0 | Total: 0 AED</strong>
+        <div style="font-size:0.8rem;color:var(--muted);">WhatsApp: +971 50 891 8522</div>
+      </div>
+      <button class="wa-btn" id="orderWaBtn" type="button">Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // Replace apiKey if needed from Firebase Console -> Project Settings -> Your apps
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "cooking-4ddbd.firebaseapp.com",
+      databaseURL: "https://cooking-4ddbd-default-rtdb.firebaseio.com",
+      projectId: "cooking-4ddbd",
+      storageBucket: "cooking-4ddbd.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:cooking4ddbd"
+    };
+
+    const WHATSAPP_NUMBER = "971508918522";
+    const ADMIN_PIN = "8522";
+
+    const UI_TEXT = {
+      en: {
+        title: "Coo_King",
+        subtitle: "Traditional Breakfast & Homemade Dishes — UAE",
+        orderWa: "Order on WhatsApp",
+        items: "Items",
+        total: "Total",
+        synced: "Live sync active (cooking-4ddbd)",
+        localOnly: "Offline / fallback menu active"
+      },
+      ar: {
+        title: "كوك كينغ — Coo_King",
+        subtitle: "فطور تقليدي وأطباق منزلية — الإمارات",
+        orderWa: "اطلب عبر واتساب",
+        items: "الأصناف",
+        total: "المجموع",
+        synced: "المزامنة المباشرة مفعلة (cooking-4ddbd)",
+        localOnly: "القائمة الاحتياطية مفعلة"
+      },
+      ml: {
+        title: "Coo_King",
+        subtitle: "പരമ്പരാഗത പ്രഭാതഭക്ഷണവും ഹോംമെയ്ഡ് വിഭവങ്ങളും",
+        orderWa: "WhatsApp-ൽ ഓർഡർ ചെയ്യുക",
+        items: "ഇനങ്ങൾ",
+        total: "ആകെ",
+        synced: "Firebase ലൈവ് സിങ്ക് സജീവം (cooking-4ddbd)",
+        localOnly: "ലോക്കൽ മെനു സജീവം"
+      },
+      hi: {
+        title: "Coo_King",
+        subtitle: "पारंपरिक नाश्ता और घर के बने व्यंजन",
+        orderWa: "WhatsApp पर ऑर्डर करें",
+        items: "आइटम",
+        total: "कुल",
+        synced: "लाइव सिंक सक्रिय (cooking-4ddbd)",
+        localOnly: "फ़ॉलबैक मेनू सक्रिय"
+      }
+    };
+
+    const DEFAULT_DISHES = [
+      { id: "rigag", name: "Rigag", price: 12, notes: "Crispy traditional flatbread", image: "" },
+      { id: "khameer", name: "Khameer", price: 14, notes: "Spiced soft Emirati bread", image: "" },
+      { id: "chebab", name: "Chebab", price: 16, notes: "Saffron & cardamom pancakes", image: "" },
+      { id: "balaliyat", name: "Balaliyat", price: 18, notes: "Sweet vermicelli with egg", image: "" },
+      { id: "fathayer", name: "Fathayer", price: 15, notes: "Savory & sweet stuffed pastries", image: "" }
+    ];
+
+    let dishes = [...DEFAULT_DISHES];
+    let cart = {};
+    let currentLang = "en";
+    let isAdminUnlocked = false;
+
+    const menuGrid = document.getElementById("menuGrid");
+    const cartSummary = document.getElementById("cartSummary");
+    const orderWaBtn = document.getElementById("orderWaBtn");
+    const langSelect = document.getElementById("langSelect");
+    const adminToggleBtn = document.getElementById("adminToggleBtn");
+    const adminPanel = document.getElementById("adminPanel");
+    const dishForm = document.getElementById("dishForm");
+    const adminDishList = document.getElementById("adminDishList");
+    const syncStatus = document.getElementById("syncStatus");
+
+    function applyLanguage(lang) {
+      currentLang = UI_TEXT[lang] ? lang : "en";
+      const t = UI_TEXT[currentLang];
+      document.getElementById("appTitle").textContent = t.title;
+      document.getElementById("appSubtitle").textContent = t.subtitle;
+      orderWaBtn.textContent = t.orderWa;
+      document.body.classList.toggle("rtl", currentLang === "ar");
+      renderMenu();
+      updateCartBar();
+    }
+
+    function renderMenu() {
+      menuGrid.innerHTML = "";
+      dishes.forEach((dish) => {
+        const qty = cart[dish.id] || 0;
+        const card = document.createElement("div");
+        card.className = "dish-card";
+        card.innerHTML = `
+          <div>
+            ${dish.image ? `<img class="dish-img" src="${dish.image}" alt="${dish.name}" />` : ""}
+            <h3 style="margin-top:8px;">${dish.name}</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin:4px 0;">${dish.notes || ""}</p>
+            <div class="price">${Number(dish.price).toFixed(2)} AED</div>
+          </div>
+          <div class="qty-row">
+            <button type="button" onclick="changeQty('${dish.id}', -1)">-</button>
+            <span>${qty}</span>
+            <button type="button" onclick="changeQty('${dish.id}', 1)">+</button>
+          </div>
+        `;
+        menuGrid.appendChild(card);
+      });
+      renderAdminList();
+    }
+
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderMenu();
+      updateCartBar();
+    }
+
+    function updateCartBar() {
+      const t = UI_TEXT[currentLang];
+      let totalQty = 0;
+      let totalPrice = 0;
+      dishes.forEach((d) => {
+        const q = cart[d.id] || 0;
+        totalQty += q;
+        totalPrice += q * Number(d.price || 0);
+      });
+      cartSummary.textContent = `${t.items}: ${totalQty} | ${t.total}: ${totalPrice.toFixed(2)} AED`;
+    }
+
+    function renderAdminList() {
+      if (!isAdminUnlocked) return;
+      adminDishList.innerHTML = dishes
+        .map(
+          (d) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);">
+            <span><strong>${d.name}</strong> — ${Number(d.price).toFixed(2)} AED</span>
+            <button type="button" class="secondary" onclick="deleteDish('${d.id}')">Delete</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    let dbRef = null;
+    try {
+      firebase.initializeApp(firebaseConfig);
+      dbRef = firebase.database().ref("coo_king/dishes");
+      dbRef.on("value", (snapshot) => {
+        const val = snapshot.val();
+        if (val && typeof val === "object") {
+          dishes = Object.entries(val).map(([id, item]) => ({ id, ...item }));
+        } else {
+          dbRef.set(
+            Object.fromEntries(DEFAULT_DISHES.map((d) => [d.id, d]))
+          );
+        }
+        syncStatus.textContent = UI_TEXT[currentLang].synced;
+        renderMenu();
+        updateCartBar();
+      }, () => {
+        syncStatus.textContent = UI_TEXT[currentLang].localOnly;
+      });
+    } catch (e) {
+      syncStatus.textContent = UI_TEXT[currentLang].localOnly;
+    }
+
+    dishForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("dishName").value.trim();
+      const price = parseFloat(document.getElementById("dishPrice").value);
+      const image = document.getElementById("dishImage").value.trim();
+      const notes = document.getElementById("dishNotes").value.trim();
+      if (!name || isNaN(price)) return;
+
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString().slice(-4);
+      const newDish = { name, price, image, notes };
+      if (dbRef) {
+        dbRef.child(id).set(newDish);
+      } else {
+        dishes.push({ id, ...newDish });
+        renderMenu();
+      }
+      dishForm.reset();
+    });
+
+    function deleteDish(id) {
+      if (dbRef) {
+        dbRef.child(id).remove();
+      } else {
+        dishes = dishes.filter((d) => d.id !== id);
+        renderMenu();
+      }
+    }
+
+    adminToggleBtn.addEventListener("click", () => {
+      if (isAdminUnlocked) {
+        isAdminUnlocked = false;
+        adminPanel.classList.add("hidden");
+        return;
+      }
+      const pin = prompt("Enter Admin PIN:");
+      if (pin === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        adminPanel.classList.remove("hidden");
+        renderAdminList();
+      } else if (pin !== null) {
+        alert("Incorrect PIN");
+      }
+    });
+
+    orderWaBtn.addEventListener("click", () => {
+      const lines = [];
+      let total = 0;
+      dishes.forEach((d) => {
+        const q = cart[d.id] || 0;
+        if (q > 0) {
+          const sub = q * Number(d.price || 0);
+          total += sub;
+          lines.push(`• ${d.name} x${q} = ${sub.toFixed(2)} AED`);
+        }
+      });
+      if (!lines.length) {
+        alert("Please select at least one item.");
+        return;
+      }
+      const msg = encodeURIComponent(
+        `Hello Coo_King, I would like to order:\n\n${lines.join("\n")}\n\nTotal: ${total.toFixed(2)} AED`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    });
+
+    langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
+
+    renderMenu();
+    updateCartBar();
+  </script>
+</body>
+</html>
