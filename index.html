@@ -3,187 +3,617 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coo_King — Menu & Direct WhatsApp Order</title>
+  <title>coo_king — Homemade & Fresh | Direct WhatsApp Order</title>
   <style>
     :root {
-      --bg: #faf7f2;
-      --card: #ffffff;
-      --ink: #1e1b18;
-      --muted: #6b625b;
-      --accent: #b45309;
-      --accent-dark: #92400e;
-      --wa: #16a34a;
-      --wa-dark: #15803d;
-      --border: #e5ddd2;
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --line: #e4e4e7;
+      --pill-bg: #f4f4f5;
+      --brand-orange: #d97706;
+      --brand-orange-dark: #b45309;
+      --hero-bg: #1c1917;
+      --hero-badge: #362c1c;
+      --hero-gold: #f59e0b;
+      --wa-green: #16a34a;
+      --wa-green-dark: #15803d;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
-      padding-bottom: 90px;
+      padding-bottom: 96px;
     }
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
     }
-    .top-bar {
-      max-width: 960px;
+
+    /* Top Kitchen Bar */
+    .kitchen-strip {
+      background: #141210;
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+    }
+    .kitchen-strip-inner {
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
-    .brand h1 { font-size: 1.35rem; color: var(--accent-dark); }
-    .brand p { font-size: 0.85rem; color: var(--muted); }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    select, input, textarea, button {
-      font: inherit;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      padding: 8px 12px;
+    .wa-live-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    button {
-      cursor: pointer;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      font-weight: 600;
-    }
-    button:hover { background: var(--accent-dark); }
-    button.secondary {
-      background: #eee7dc;
-      color: var(--ink);
-    }
-    button.wa-btn {
-      background: var(--wa);
-      color: #fff;
-    }
-    button.wa-btn:hover { background: var(--wa-dark); }
-    main { max-width: 960px; margin: 20px auto; padding: 0 16px; }
-    .status-pill {
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
       display: inline-block;
+    }
+    .admin-badge {
+      background: #f59e0b;
+      color: #18181b;
+      font-weight: 700;
       font-size: 0.78rem;
       padding: 3px 10px;
       border-radius: 999px;
-      background: #e7f6ec;
-      color: #166534;
+    }
+
+    /* Main Header */
+    header.main-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #18181b;
+      border: 2px solid #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fbbf24;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lang-select {
+      border: 1.5px solid #eab308;
+      background: #fefce8;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-btn:hover { background: var(--pill-bg); }
+
+    .order-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #18181b;
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      align-self: flex-end;
+    }
+    .order-count {
+      background: #f59e0b;
+      color: #18181b;
+      font-weight: 800;
+      font-size: 0.8rem;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    .secondary-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: #fafafa;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .add-dish-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: var(--brand-orange);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .add-dish-btn:hover { background: var(--brand-orange-dark); }
+
+    /* Search & Categories */
+    .search-box {
+      width: 100%;
+      border: 1.5px solid #d97706;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.95rem;
+      padding: 11px 16px;
+      border-radius: 999px;
+      outline: none;
+    }
+    .category-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .category-row::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: #18181b;
+      color: #ffffff;
+      border-color: #18181b;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      margin-top: 18px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 24px rgba(24, 24, 27, 0.08);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--hero-badge);
+      color: var(--hero-gold);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
       margin-bottom: 14px;
     }
-    .grid {
+    .hero-card h2 {
+      font-size: 1.75rem;
+      line-height: 1.18;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .hero-card p {
+      color: #d6d3d1;
+      font-size: 0.95rem;
+      max-width: 680px;
+    }
+
+    /* Sync Bar */
+    .meta-bar {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sync-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* Menu Grid & Cards */
+    .menu-grid {
+      margin-top: 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 16px;
     }
     .dish-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
     .dish-img {
       width: 100%;
-      height: 150px;
+      height: 155px;
       object-fit: cover;
-      border-radius: 8px;
-      background: #f0e9df;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #f4f4f5;
     }
-    .price { font-weight: 700; color: var(--accent-dark); font-size: 1.05rem; }
-    .qty-row { display: flex; align-items: center; gap: 8px; }
-    .qty-row button { width: 34px; height: 34px; padding: 0; }
-    .cart-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      padding: 12px 16px;
-      z-index: 30;
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--brand-orange-dark);
+      background: #fef3c7;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
     }
-    .cart-inner {
-      max-width: 960px;
-      margin: 0 auto;
+    .dish-name { font-size: 1.1rem; font-weight: 800; }
+    .dish-desc { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
+    .dish-price { font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-top: 8px; }
+
+    .custom-box {
+      background: #fafaf9;
+      border: 1px dashed #d4d4d8;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+    .addons-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+    }
+    .addons-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .custom-note-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      background: #ffffff;
+    }
+
+    .card-actions {
+      display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pill-bg);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: #18181b;
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-cart-btn {
+      border: none;
+      background: var(--brand-orange);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .add-cart-btn:hover { background: var(--brand-orange-dark); }
+
+    /* Admin & Order Drawers/Panels */
     .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 24px;
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
     }
     .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
       margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
     }
+    .form-grid input, .form-grid select {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+    .admin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+    .del-btn {
+      border: none;
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Bottom Order Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: 12px 16px;
+      z-index: 40;
+    }
+    .bottom-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wa-order-btn {
+      background: var(--wa-green);
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .wa-order-btn:hover { background: var(--wa-green-dark); }
+
     .hidden { display: none; }
     .rtl { direction: rtl; text-align: right; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="top-bar">
-      <div class="brand">
-        <h1 id="appTitle">Coo_King</h1>
-        <p id="appSubtitle">Traditional Breakfast & Homemade Dishes — UAE</p>
+  <!-- Top Direct WhatsApp & Admin Mode Strip -->
+  <div class="kitchen-strip">
+    <div class="kitchen-strip-inner">
+      <div class="wa-live-row">
+        <span class="live-dot"></span>
+        <span>Direct Kitchen Orders via WhatsApp: <strong>+971 50 891 8522</strong></span>
       </div>
-      <div class="controls">
-        <select id="langSelect" aria-label="Language">
-          <option value="en">English</option>
-          <option value="ar">العربية</option>
-          <option value="ml">മലയാളം</option>
-          <option value="hi">हिन्दी</option>
-        </select>
-        <button class="secondary" id="adminToggleBtn" type="button">Admin</button>
+      <span id="adminModeBadge" class="admin-badge hidden">👑 Admin Kitchen Mode</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="logo-box" aria-hidden="true">👨‍🍳</div>
+          <div>
+            <div class="brand-title">coo_king</div>
+            <div class="brand-sub">HOMEMADE &amp; FRESH</div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+            <option value="ml">മലയാളം</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+          <button type="button" id="adminBtn" class="pill-btn">👤 <span id="adminBtnText">Admin</span></button>
+        </div>
+      </div>
+
+      <button type="button" id="orderSummaryToggle" class="order-pill">
+        <span>🛍️</span>
+        <span id="orderBtnLabel">Order</span>
+        <span id="orderCountBadge" class="order-count">0</span>
+      </button>
+
+      <div class="secondary-bar">
+        <button type="button" id="shareBtn" class="share-btn">🔗 <span id="shareBtnText">Share</span></button>
+        <button type="button" id="addDishQuickBtn" class="add-dish-btn">+ <span id="addDishBtnText">Add Dish</span></button>
+      </div>
+
+      <input
+        type="search"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search dishes (e.g., Rigag, Karak, Salad)..."
+      />
+
+      <div id="categoryRow" class="category-row">
+        <button type="button" class="cat-pill active" data-cat="All Menu">🍽️ All Menu</button>
+        <button type="button" class="cat-pill" data-cat="Breakfast">☕ Breakfast</button>
+        <button type="button" class="cat-pill" data-cat="Lunch">🍲 Lunch</button>
+        <button type="button" class="cat-pill" data-cat="Dinner">🍛 Dinner</button>
+        <button type="button" class="cat-pill" data-cat="Desserts">🍮 Desserts</button>
+        <button type="button" class="cat-pill" data-cat="Drinks & Salads">🥗 Drinks &amp; Salads</button>
       </div>
     </div>
   </header>
 
-  <main>
-    <div id="syncStatus" class="status-pill">Syncing with Firebase (cooking-4ddbd)...</div>
-    <div id="menuGrid" class="grid"></div>
-
-    <section id="adminPanel" class="panel hidden">
-      <h2>Admin Menu Manager</h2>
-      <p style="font-size:0.88rem;color:var(--muted);margin-top:4px;">
-        Add or update dishes synced to Firebase Realtime Database.
+  <!-- Main Content -->
+  <main class="wrap">
+    <!-- Hero Card -->
+    <section class="hero-card">
+      <div class="hero-badge">✨ <span id="heroBadgeText">Freshly Prepared to Order</span></div>
+      <h2 id="heroTitle">Crafted in our kitchen, delivered to your doorstep.</h2>
+      <p id="heroDesc">
+        Explore Breakfast, Lunch, Dinner, Desserts, Drinks &amp; Salads. Customize selected favorites like Rigag with Egg, Cheese, or Chips and send your order straight to WhatsApp.
       </p>
-      <form id="dishForm" class="form-grid">
-        <input type="text" id="dishName" placeholder="Dish name (e.g. Rigag Combo)" required />
-        <input type="number" step="0.5" id="dishPrice" placeholder="Price (AED)" required />
-        <input type="url" id="dishImage" placeholder="Image URL (optional)" />
-        <input type="text" id="dishNotes" placeholder="Notes / customization" />
-        <button type="submit" id="saveDishBtn">Save Dish</button>
+    </section>
+
+    <div class="meta-bar">
+      <span id="syncStatus" class="sync-tag">Syncing with Firebase (cooking-4ddbd)...</span>
+      <span id="visibleCountText" style="font-size:0.85rem;color:var(--muted);"></span>
+    </div>
+
+    <!-- Menu Grid -->
+    <section id="menuGrid" class="menu-grid"></section>
+
+    <!-- Selected Order Items Drawer -->
+    <section id="orderDrawer" class="panel hidden">
+      <h3 style="margin-bottom:10px;">Your Order Bag</h3>
+      <div id="orderItemsList"></div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section id="adminPanel" class="panel hidden">
+      <h3>Admin Menu Manager (Firebase Realtime DB)</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin-top:4px;">
+        Add or remove dishes across all categories. Changes sync live to <code>cooking-4ddbd</code>.
+      </p>
+      <form id="addDishForm" class="form-grid">
+        <input type="text" id="newDishName" placeholder="Dish name (e.g. Karak Zafran)" required />
+        <input type="number" step="0.5" id="newDishPrice" placeholder="Price (AED)" required />
+        <select id="newDishCat">
+          <option value="Breakfast">Breakfast</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Dinner">Dinner</option>
+          <option value="Desserts">Desserts</option>
+          <option value="Drinks & Salads">Drinks &amp; Salads</option>
+        </select>
+        <input type="url" id="newDishImg" placeholder="Image URL (optional)" />
+        <input type="text" id="newDishDesc" placeholder="Short description" />
+        <button type="submit" class="add-dish-btn" style="justify-content:center;">Save to Menu</button>
       </form>
       <div id="adminDishList" style="margin-top:14px;"></div>
     </section>
   </main>
 
-  <div class="cart-bar">
-    <div class="cart-inner">
+  <!-- Fixed Bottom WhatsApp Bar -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
       <div>
-        <strong id="cartSummary">Items: 0 | Total: 0 AED</strong>
-        <div style="font-size:0.8rem;color:var(--muted);">WhatsApp: +971 50 891 8522</div>
+        <strong id="cartSummaryText">Items: 0 | Total: 0.00 AED</strong>
+        <div style="font-size:0.78rem;color:var(--muted);">WhatsApp: +971 50 891 8522</div>
       </div>
-      <button class="wa-btn" id="orderWaBtn" type="button">Order on WhatsApp</button>
+      <button type="button" id="sendWhatsappBtn" class="wa-order-btn">Send Order via WhatsApp</button>
     </div>
   </div>
 
@@ -192,7 +622,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
-    // Replace apiKey if needed from Firebase Console -> Project Settings -> Your apps
     const firebaseConfig = {
       apiKey: "YOUR_FIREBASE_API_KEY",
       authDomain: "cooking-4ddbd.firebaseapp.com",
@@ -206,229 +635,426 @@
     const WHATSAPP_NUMBER = "971508918522";
     const ADMIN_PIN = "8522";
 
-    const UI_TEXT = {
+    const I18N = {
       en: {
-        title: "Coo_King",
-        subtitle: "Traditional Breakfast & Homemade Dishes — UAE",
-        orderWa: "Order on WhatsApp",
+        admin: "Admin",
+        order: "Order",
+        share: "Share",
+        addDish: "Add Dish",
+        searchPlaceholder: "Search dishes (e.g., Rigag, Karak, Salad)...",
+        heroBadge: "Freshly Prepared to Order",
+        heroTitle: "Crafted in our kitchen, delivered to your doorstep.",
+        heroDesc: "Explore Breakfast, Lunch, Dinner, Desserts, Drinks & Salads. Customize selected favorites like Rigag with Egg, Cheese, or Chips and send your order straight to WhatsApp.",
+        sendWa: "Send Order via WhatsApp",
         items: "Items",
         total: "Total",
         synced: "Live sync active (cooking-4ddbd)",
-        localOnly: "Offline / fallback menu active"
+        fallback: "Local menu active"
       },
       ar: {
-        title: "كوك كينغ — Coo_King",
-        subtitle: "فطور تقليدي وأطباق منزلية — الإمارات",
-        orderWa: "اطلب عبر واتساب",
+        admin: "الإدارة",
+        order: "الطلب",
+        share: "مشاركة",
+        addDish: "إضافة طبق",
+        searchPlaceholder: "ابحث عن طبق (مثل رقاق، كرك، سلطة)...",
+        heroBadge: "يُحضّر طازجاً عند الطلب",
+        heroTitle: "أطباق محضّرة في مطبخنا وتصل إلى باب منزلك.",
+        heroDesc: "تصفح الفطور، الغداء، العشاء، الحلويات، المشروبات والسلطات. خصّص أطباقك المفضلة مثل الرقاق بالبيض أو الجبن أو الشيبس وأرسل طلبك مباشرة عبر واتساب.",
+        sendWa: "إرسال الطلب عبر واتساب",
         items: "الأصناف",
         total: "المجموع",
         synced: "المزامنة المباشرة مفعلة (cooking-4ddbd)",
-        localOnly: "القائمة الاحتياطية مفعلة"
+        fallback: "القائمة المحلية مفعلة"
       },
       ml: {
-        title: "Coo_King",
-        subtitle: "പരമ്പരാഗത പ്രഭാതഭക്ഷണവും ഹോംമെയ്ഡ് വിഭവങ്ങളും",
-        orderWa: "WhatsApp-ൽ ഓർഡർ ചെയ്യുക",
+        admin: "അഡ്മിൻ",
+        order: "ഓർഡർ",
+        share: "പങ്കിടുക",
+        addDish: "ഡിഷ് ചേർക്കുക",
+        searchPlaceholder: "വിഭവങ്ങൾ തിരയുക (ഉദാ: Rigag, Karak, Salad)...",
+        heroBadge: "ഓർഡർ അനുസരിച്ച് ഫ്രഷ് ആയി തയ്യാറാക്കുന്നു",
+        heroTitle: "ഞങ്ങളുടെ അടുക്കളയിൽ തയ്യാറാക്കി, നിങ്ങളുടെ വീട്ടുവാതിൽക്കൽ എത്തിക്കുന്നു.",
+        heroDesc: "Breakfast, Lunch, Dinner, Desserts, Drinks & Salads എന്നിവ കാണുക. Rigag-ൽ Egg, Cheese, Chips എന്നിവ ചേർത്ത് കസ്റ്റമൈസ് ചെയ്ത് നേരിട്ട് WhatsApp വഴി ഓർഡർ അയക്കുക.",
+        sendWa: "WhatsApp വഴി ഓർഡർ അയക്കുക",
         items: "ഇനങ്ങൾ",
         total: "ആകെ",
         synced: "Firebase ലൈവ് സിങ്ക് സജീവം (cooking-4ddbd)",
-        localOnly: "ലോക്കൽ മെനു സജീവം"
+        fallback: "ലോക്കൽ മെനു സജീവം"
       },
       hi: {
-        title: "Coo_King",
-        subtitle: "पारंपरिक नाश्ता और घर के बने व्यंजन",
-        orderWa: "WhatsApp पर ऑर्डर करें",
+        admin: "एडमिन",
+        order: "ऑर्डर",
+        share: "शेयर",
+        addDish: "डिश जोड़ें",
+        searchPlaceholder: "डिश खोजें (जैसे Rigag, Karak, Salad)...",
+        heroBadge: "ऑर्डर पर ताज़ा तैयार किया जाता है",
+        heroTitle: "हमारी रसोई में तैयार, आपके दरवाज़े तक डिलीवरी।",
+        heroDesc: "Breakfast, Lunch, Dinner, Desserts, Drinks & Salads देखें। Rigag में Egg, Cheese या Chips जोड़कर कस्टमाइज़ करें और सीधे WhatsApp पर ऑर्डर भेजें।",
+        sendWa: "WhatsApp से ऑर्डर भेजें",
         items: "आइटम",
         total: "कुल",
         synced: "लाइव सिंक सक्रिय (cooking-4ddbd)",
-        localOnly: "फ़ॉलबैक मेनू सक्रिय"
+        fallback: "लोकल मेनू सक्रिय"
       }
     };
 
-    const DEFAULT_DISHES = [
-      { id: "rigag", name: "Rigag", price: 12, notes: "Crispy traditional flatbread", image: "" },
-      { id: "khameer", name: "Khameer", price: 14, notes: "Spiced soft Emirati bread", image: "" },
-      { id: "chebab", name: "Chebab", price: 16, notes: "Saffron & cardamom pancakes", image: "" },
-      { id: "balaliyat", name: "Balaliyat", price: 18, notes: "Sweet vermicelli with egg", image: "" },
-      { id: "fathayer", name: "Fathayer", price: 15, notes: "Savory & sweet stuffed pastries", image: "" }
+    const INITIAL_DISHES = [
+      { id: "rigag_classic", name: "Rigag", category: "Breakfast", price: 12, desc: "Crispy traditional flatbread — customize with Egg, Cheese, or Chips.", image: "", customizable: true },
+      { id: "khameer_dish", name: "Khameer", category: "Breakfast", price: 14, desc: "Soft aromatic spiced Emirati bread.", image: "", customizable: false },
+      { id: "chebab_dish", name: "Chebab", category: "Breakfast", price: 16, desc: "Golden saffron & cardamom pancakes.", image: "", customizable: false },
+      { id: "balaliyat_dish", name: "Balaliyat", category: "Breakfast", price: 18, desc: "Sweet cardamom vermicelli topped with egg.", image: "", customizable: false },
+      { id: "karak_chai", name: "Karak Tea", category: "Drinks & Salads", price: 6, desc: "Rich slow-brewed tea with cardamom & milk.", image: "", customizable: false },
+      { id: "majboos_lunch", name: "Chicken Majboos", category: "Lunch", price: 28, desc: "Fragrant spiced rice with tender chicken.", image: "", customizable: false },
+      { id: "mixed_grill_dinner", name: "Homestyle Dinner Platter", category: "Dinner", price: 32, desc: "Freshly cooked evening meal prepared to order.", image: "", customizable: false },
+      { id: "sweet_dessert", name: "Homemade Dessert", category: "Desserts", price: 15, desc: "Sweet treat crafted fresh in our kitchen.", image: "", customizable: false }
     ];
 
-    let dishes = [...DEFAULT_DISHES];
-    let cart = {};
+    let dishes = [...INITIAL_DISHES];
+    let selectedCategory = "All Menu";
+    let searchQuery = "";
     let currentLang = "en";
-    let isAdminUnlocked = false;
+    let isAdmin = false;
+    let cart = []; // { key, dishId, name, basePrice, qty, addons: [], note: "" }
 
     const menuGrid = document.getElementById("menuGrid");
-    const cartSummary = document.getElementById("cartSummary");
-    const orderWaBtn = document.getElementById("orderWaBtn");
+    const searchInput = document.getElementById("searchInput");
+    const categoryRow = document.getElementById("categoryRow");
     const langSelect = document.getElementById("langSelect");
-    const adminToggleBtn = document.getElementById("adminToggleBtn");
+    const adminBtn = document.getElementById("adminBtn");
     const adminPanel = document.getElementById("adminPanel");
-    const dishForm = document.getElementById("dishForm");
+    const adminModeBadge = document.getElementById("adminModeBadge");
+    const addDishQuickBtn = document.getElementById("addDishQuickBtn");
+    const addDishForm = document.getElementById("addDishForm");
     const adminDishList = document.getElementById("adminDishList");
+    const shareBtn = document.getElementById("shareBtn");
+    const orderSummaryToggle = document.getElementById("orderSummaryToggle");
+    const orderDrawer = document.getElementById("orderDrawer");
+    const orderItemsList = document.getElementById("orderItemsList");
+    const orderCountBadge = document.getElementById("orderCountBadge");
+    const cartSummaryText = document.getElementById("cartSummaryText");
+    const sendWhatsappBtn = document.getElementById("sendWhatsappBtn");
     const syncStatus = document.getElementById("syncStatus");
+    const visibleCountText = document.getElementById("visibleCountText");
 
-    function applyLanguage(lang) {
-      currentLang = UI_TEXT[lang] ? lang : "en";
-      const t = UI_TEXT[currentLang];
-      document.getElementById("appTitle").textContent = t.title;
-      document.getElementById("appSubtitle").textContent = t.subtitle;
-      orderWaBtn.textContent = t.orderWa;
+    function setLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "en";
+      const t = I18N[currentLang];
       document.body.classList.toggle("rtl", currentLang === "ar");
-      renderMenu();
-      updateCartBar();
+      document.getElementById("adminBtnText").textContent = t.admin;
+      document.getElementById("orderBtnLabel").textContent = t.order;
+      document.getElementById("shareBtnText").textContent = t.share;
+      document.getElementById("addDishBtnText").textContent = t.addDish;
+      searchInput.placeholder = t.searchPlaceholder;
+      document.getElementById("heroBadgeText").textContent = t.heroBadge;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      sendWhatsappBtn.textContent = t.sendWa;
+      renderAll();
+    }
+
+    function getFilteredDishes() {
+      return dishes.filter((d) => {
+        const matchesCat = selectedCategory === "All Menu" || d.category === selectedCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery =
+          !q ||
+          (d.name && d.name.toLowerCase().includes(q)) ||
+          (d.desc && d.desc.toLowerCase().includes(q)) ||
+          (d.category && d.category.toLowerCase().includes(q));
+        return matchesCat && matchesQuery;
+      });
     }
 
     function renderMenu() {
+      const list = getFilteredDishes();
+      visibleCountText.textContent = `${list.length} dish(es) shown`;
       menuGrid.innerHTML = "";
-      dishes.forEach((dish) => {
-        const qty = cart[dish.id] || 0;
+
+      if (!list.length) {
+        menuGrid.innerHTML = `<p style="color:var(--muted);">No matching dishes found.</p>`;
+        return;
+      }
+
+      list.forEach((dish) => {
+        const isRigag = dish.customizable || /rigag/i.test(dish.name || "");
         const card = document.createElement("div");
         card.className = "dish-card";
         card.innerHTML = `
           <div>
             ${dish.image ? `<img class="dish-img" src="${dish.image}" alt="${dish.name}" />` : ""}
-            <h3 style="margin-top:8px;">${dish.name}</h3>
-            <p style="font-size:0.85rem;color:var(--muted);margin:4px 0;">${dish.notes || ""}</p>
-            <div class="price">${Number(dish.price).toFixed(2)} AED</div>
+            <span class="cat-tag">${dish.category || "Menu"}</span>
+            <div class="dish-name">${dish.name}</div>
+            <div class="dish-desc">${dish.desc || ""}</div>
+            <div class="dish-price">${Number(dish.price || 0).toFixed(2)} AED</div>
           </div>
-          <div class="qty-row">
-            <button type="button" onclick="changeQty('${dish.id}', -1)">-</button>
-            <span>${qty}</span>
-            <button type="button" onclick="changeQty('${dish.id}', 1)">+</button>
+
+          ${
+            isRigag
+              ? `
+            <div class="custom-box">
+              <div class="addons-row">
+                <label><input type="checkbox" class="addon-cb" data-dish="${dish.id}" value="Egg (+3 AED)" data-extra="3" /> Egg (+3 AED)</label>
+                <label><input type="checkbox" class="addon-cb" data-dish="${dish.id}" value="Cheese (+3 AED)" data-extra="3" /> Cheese (+3 AED)</label>
+                <label><input type="checkbox" class="addon-cb" data-dish="${dish.id}" value="Chips (+2 AED)" data-extra="2" /> Chips (+2 AED)</label>
+              </div>
+              <input type="text" class="custom-note-input" id="note_${dish.id}" placeholder="Extra note (e.g. extra crispy, spicy)..." />
+            </div>
+          `
+              : ""
+          }
+
+          <div class="card-actions">
+            <span style="font-size:0.82rem;color:var(--muted);">Freshly made</span>
+            <button type="button" class="add-cart-btn" onclick="addDishToCart('${dish.id}')">+ Add to Order</button>
           </div>
         `;
         menuGrid.appendChild(card);
       });
-      renderAdminList();
     }
 
-    function changeQty(id, delta) {
-      const next = (cart[id] || 0) + delta;
-      if (next <= 0) delete cart[id];
-      else cart[id] = next;
-      renderMenu();
-      updateCartBar();
-    }
+    function addDishToCart(dishId) {
+      const dish = dishes.find((d) => d.id === dishId);
+      if (!dish) return;
 
-    function updateCartBar() {
-      const t = UI_TEXT[currentLang];
-      let totalQty = 0;
-      let totalPrice = 0;
-      dishes.forEach((d) => {
-        const q = cart[d.id] || 0;
-        totalQty += q;
-        totalPrice += q * Number(d.price || 0);
+      const addons = [];
+      let extraCost = 0;
+      document.querySelectorAll(`.addon-cb[data-dish="${dishId}"]:checked`).forEach((cb) => {
+        addons.push(cb.value);
+        extraCost += Number(cb.dataset.extra || 0);
       });
-      cartSummary.textContent = `${t.items}: ${totalQty} | ${t.total}: ${totalPrice.toFixed(2)} AED`;
+
+      const noteInput = document.getElementById(`note_${dishId}`);
+      const note = noteInput ? noteInput.value.trim() : "";
+      const unitPrice = Number(dish.price || 0) + extraCost;
+      const key = `${dishId}__${addons.join("|")}__${note}`;
+
+      const existing = cart.find((item) => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          dishId,
+          name: dish.name,
+          unitPrice,
+          qty: 1,
+          addons,
+          note
+        });
+      }
+
+      if (noteInput) noteInput.value = "";
+      document.querySelectorAll(`.addon-cb[data-dish="${dishId}"]:checked`).forEach((cb) => {
+        cb.checked = false;
+      });
+
+      renderCart();
     }
 
-    function renderAdminList() {
-      if (!isAdminUnlocked) return;
-      adminDishList.innerHTML = dishes
+    function updateItemQty(key, delta) {
+      const idx = cart.findIndex((i) => i.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const t = I18N[currentLang];
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalAmount = cart.reduce((sum, i) => sum + i.qty * i.unitPrice, 0);
+
+      orderCountBadge.textContent = String(totalItems);
+      cartSummaryText.textContent = `${t.items}: ${totalItems} | ${t.total}: ${totalAmount.toFixed(2)} AED`;
+
+      if (!cart.length) {
+        orderItemsList.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">No items added yet.</p>`;
+        return;
+      }
+
+      orderItemsList.innerHTML = cart
         .map(
-          (d) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);">
-            <span><strong>${d.name}</strong> — ${Number(d.price).toFixed(2)} AED</span>
-            <button type="button" class="secondary" onclick="deleteDish('${d.id}')">Delete</button>
+          (item) => `
+          <div class="admin-item">
+            <div>
+              <strong>${item.name}</strong> — ${(item.qty * item.unitPrice).toFixed(2)} AED
+              ${item.addons.length ? `<div style="font-size:0.8rem;color:var(--muted);">Add-ons: ${item.addons.join(", ")}</div>` : ""}
+              ${item.note ? `<div style="font-size:0.8rem;color:var(--muted);">Note: ${item.note}</div>` : ""}
+            </div>
+            <div class="qty-ctrl">
+              <button type="button" class="qty-btn" onclick="updateItemQty('${item.key}', -1)">-</button>
+              <span style="font-weight:700;">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="updateItemQty('${item.key}', 1)">+</button>
+            </div>
           </div>
         `
         )
         .join("");
     }
 
+    function renderAdminList() {
+      if (!isAdmin) return;
+      adminDishList.innerHTML = dishes
+        .map(
+          (d) => `
+          <div class="admin-item">
+            <div><strong>${d.name}</strong> (${d.category || "Menu"}) — ${Number(d.price || 0).toFixed(2)} AED</div>
+            <button type="button" class="del-btn" onclick="removeDish('${d.id}')">Delete</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderAll() {
+      renderMenu();
+      renderCart();
+      renderAdminList();
+    }
+
+    // Firebase Realtime DB Sync
     let dbRef = null;
     try {
       firebase.initializeApp(firebaseConfig);
-      dbRef = firebase.database().ref("coo_king/dishes");
-      dbRef.on("value", (snapshot) => {
-        const val = snapshot.val();
-        if (val && typeof val === "object") {
-          dishes = Object.entries(val).map(([id, item]) => ({ id, ...item }));
-        } else {
-          dbRef.set(
-            Object.fromEntries(DEFAULT_DISHES.map((d) => [d.id, d]))
-          );
+      dbRef = firebase.database().ref("coo_king/menu");
+      dbRef.on(
+        "value",
+        (snap) => {
+          const val = snap.val();
+          if (val && typeof val === "object") {
+            dishes = Object.entries(val).map(([id, data]) => ({ id, ...data }));
+          } else {
+            dbRef.set(Object.fromEntries(INITIAL_DISHES.map((d) => [d.id, d])));
+          }
+          syncStatus.textContent = I18N[currentLang].synced;
+          renderAll();
+        },
+        () => {
+          syncStatus.textContent = I18N[currentLang].fallback;
         }
-        syncStatus.textContent = UI_TEXT[currentLang].synced;
-        renderMenu();
-        updateCartBar();
-      }, () => {
-        syncStatus.textContent = UI_TEXT[currentLang].localOnly;
-      });
-    } catch (e) {
-      syncStatus.textContent = UI_TEXT[currentLang].localOnly;
+      );
+    } catch (err) {
+      syncStatus.textContent = I18N[currentLang].fallback;
     }
 
-    dishForm.addEventListener("submit", (e) => {
+    function unlockAdmin() {
+      if (isAdmin) {
+        adminPanel.classList.toggle("hidden");
+        return true;
+      }
+      const pin = prompt("Enter Admin PIN:");
+      if (pin === ADMIN_PIN) {
+        isAdmin = true;
+        adminModeBadge.classList.remove("hidden");
+        adminPanel.classList.remove("hidden");
+        renderAdminList();
+        return true;
+      }
+      if (pin !== null) alert("Incorrect Admin PIN.");
+      return false;
+    }
+
+    adminBtn.addEventListener("click", unlockAdmin);
+    addDishQuickBtn.addEventListener("click", () => {
+      if (unlockAdmin()) {
+        adminPanel.classList.remove("hidden");
+        document.getElementById("newDishName").focus();
+      }
+    });
+
+    addDishForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("dishName").value.trim();
-      const price = parseFloat(document.getElementById("dishPrice").value);
-      const image = document.getElementById("dishImage").value.trim();
-      const notes = document.getElementById("dishNotes").value.trim();
+      if (!isAdmin && !unlockAdmin()) return;
+      const name = document.getElementById("newDishName").value.trim();
+      const price = parseFloat(document.getElementById("newDishPrice").value);
+      const category = document.getElementById("newDishCat").value;
+      const image = document.getElementById("newDishImg").value.trim();
+      const desc = document.getElementById("newDishDesc").value.trim();
       if (!name || isNaN(price)) return;
 
       const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString().slice(-4);
-      const newDish = { name, price, image, notes };
+      const dishObj = {
+        name,
+        price,
+        category,
+        image,
+        desc,
+        customizable: /rigag/i.test(name)
+      };
+
       if (dbRef) {
-        dbRef.child(id).set(newDish);
+        dbRef.child(id).set(dishObj);
       } else {
-        dishes.push({ id, ...newDish });
-        renderMenu();
+        dishes.push({ id, ...dishObj });
+        renderAll();
       }
-      dishForm.reset();
+      addDishForm.reset();
     });
 
-    function deleteDish(id) {
+    function removeDish(id) {
+      if (!isAdmin && !unlockAdmin()) return;
       if (dbRef) {
         dbRef.child(id).remove();
       } else {
         dishes = dishes.filter((d) => d.id !== id);
-        renderMenu();
+        renderAll();
       }
     }
 
-    adminToggleBtn.addEventListener("click", () => {
-      if (isAdminUnlocked) {
-        isAdminUnlocked = false;
-        adminPanel.classList.add("hidden");
-        return;
-      }
-      const pin = prompt("Enter Admin PIN:");
-      if (pin === ADMIN_PIN) {
-        isAdminUnlocked = true;
-        adminPanel.classList.remove("hidden");
-        renderAdminList();
-      } else if (pin !== null) {
-        alert("Incorrect PIN");
-      }
+    categoryRow.addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-pill");
+      if (!btn) return;
+      document.querySelectorAll(".cat-pill").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      selectedCategory = btn.dataset.cat;
+      renderMenu();
     });
 
-    orderWaBtn.addEventListener("click", () => {
-      const lines = [];
-      let total = 0;
-      dishes.forEach((d) => {
-        const q = cart[d.id] || 0;
-        if (q > 0) {
-          const sub = q * Number(d.price || 0);
-          total += sub;
-          lines.push(`• ${d.name} x${q} = ${sub.toFixed(2)} AED`);
-        }
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    orderSummaryToggle.addEventListener("click", () => {
+      orderDrawer.classList.toggle("hidden");
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "coo_king Menu", url });
+          return;
+        } catch (_) {}
+      }
+      navigator.clipboard?.writeText(url);
+      alert("Link copied: " + url);
+    });
+
+    sendWhatsappBtn.addEventListener("click", () => {
+      if (!cart.length) {
+        alert("Please add at least one dish to your order.");
+        return;
+      }
+      let grandTotal = 0;
+      const lines = cart.map((item) => {
+        const sub = item.qty * item.unitPrice;
+        grandTotal += sub;
+        let line = `• ${item.name} x${item.qty} (${sub.toFixed(2)} AED)`;
+        if (item.addons.length) line += ` [${item.addons.join(", ")}]`;
+        if (item.note) line += ` - Note: ${item.note}`;
+        return line;
       });
-      if (!lines.length) {
-        alert("Please select at least one item.");
-        return;
-      }
-      const msg = encodeURIComponent(
-        `Hello Coo_King, I would like to order:\n\n${lines.join("\n")}\n\nTotal: ${total.toFixed(2)} AED`
+
+      const message = encodeURIComponent(
+        `Hello coo_king (+971 50 891 8522),\nNew Order:\n\n${lines.join("\n")}\n\nTotal: ${grandTotal.toFixed(2)} AED`
       );
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
     });
 
-    langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
+    langSelect.addEventListener("change", (e) => setLanguage(e.target.value));
 
-    renderMenu();
-    updateCartBar();
+    renderAll();
   </script>
 </body>
 </html>
