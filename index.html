@@ -1,1060 +1,3152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>coo_king — Homemade & Fresh | Direct WhatsApp Order</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>coo_king — Homemade Menu &amp; WhatsApp Ordering</title>
   <style>
+    /* Design Tokens & Warm Cream/Espresso Editorial Theme */
     :root {
-      --bg: #f6f3ee;
-      --surface: #ffffff;
-      --ink: #18181b;
-      --muted: #52525b;
-      --line: #e4e4e7;
-      --pill-bg: #f4f4f5;
-      --brand-orange: #d97706;
-      --brand-orange-dark: #b45309;
-      --hero-bg: #1c1917;
-      --hero-badge: #362c1c;
-      --hero-gold: #f59e0b;
-      --wa-green: #16a34a;
-      --wa-green-dark: #15803d;
+      --bg-cream: #FAF7F2;
+      --bg-sand: #F3ECE1;
+      --bg-card: #FFFFFF;
+      --text-dark: #1C1917;
+      --text-muted: #57534E;
+      --text-light: #78716C;
+      --brand-dark: #1C1917;
+      --brand-espresso: #292524;
+      --amber: #D97706;
+      --amber-bright: #F59E0B;
+      --amber-soft: #FEF3C7;
+      --amber-border: #FCD34D;
+      --whatsapp: #25D366;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --border: #E7E5E4;
+      --shadow-sm: 0 2px 10px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 10px 28px rgba(28, 25, 23, 0.10);
+      --shadow-lg: 0 22px 48px rgba(28, 25, 23, 0.24);
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Malayalam", "Noto Sans Devanagari", "Noto Sans Arabic", Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
       line-height: 1.5;
-      padding-bottom: 96px;
-    }
-
-    .wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* Top Kitchen Bar */
-    .kitchen-strip {
-      background: #141210;
-      color: #ffffff;
-      padding: 10px 16px;
-      font-size: 0.85rem;
-    }
-    .kitchen-strip-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .wa-live-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .live-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #22c55e;
-      display: inline-block;
-    }
-    .admin-badge {
-      background: #f59e0b;
-      color: #18181b;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    /* Main Header */
-    header.main-header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-    .header-inner {
-      max-width: 980px;
-      margin: 0 auto;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      overflow-x: hidden;
     }
-    .brand-row {
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* Top Status Bar */
+    .top-bar {
+      background: var(--brand-dark);
+      color: #E7E5E4;
+      font-size: 11.5px;
+      padding: 9px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .top-phone {
+      color: #FBBF24;
+      font-weight: 700;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .role-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #F5F5F4;
+    }
+
+    .role-badge.admin {
+      background: var(--amber-bright);
+      color: var(--brand-dark);
+    }
+
+    .role-badge.customer {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    /* Smooth Full-Page Scrolling Header (Non-Sticky) */
+    .site-header {
+      position: relative;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+      width: 100%;
+    }
+
+    .header-main {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      padding: 12px 0 8px;
       flex-wrap: wrap;
     }
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .logo-box {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: #18181b;
-      border: 2px solid #f59e0b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fbbf24;
-      font-size: 1.5rem;
-      flex-shrink: 0;
-    }
-    .brand-title {
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      color: var(--ink);
-    }
-    .brand-sub {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .lang-select {
-      border: 1.5px solid #eab308;
-      background: #fefce8;
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 8px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .pill-btn:hover { background: var(--pill-bg); }
-
-    .order-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #18181b;
-      color: #ffffff;
-      border: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      align-self: flex-end;
-    }
-    .order-count {
-      background: #f59e0b;
-      color: #18181b;
-      font-weight: 800;
-      font-size: 0.8rem;
-      min-width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 6px;
-    }
-
-    .secondary-bar {
+    .brand-btn {
       display: flex;
       align-items: center;
       gap: 10px;
+      text-align: start;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: var(--brand-dark);
+      color: var(--amber-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      padding: 2px;
+      border: 1.5px solid var(--amber-border);
+    }
+
+    .brand-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      line-height: 1;
+      direction: ltr;
+      display: block;
+    }
+
+    .brand-title span {
+      color: var(--amber);
+    }
+
+    .brand-sub {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      font-weight: 700;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .lang-select {
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      color: var(--brand-dark);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      height: 36px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      min-height: 36px;
+      white-space: nowrap;
+    }
+
+    .btn-light {
+      background: #F5F5F4;
+      color: var(--text-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-light:hover {
+      background: #E7E5E4;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-amber:hover {
+      background: #B45309;
+    }
+
+    .btn-dark {
+      background: var(--brand-dark);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-dark:hover {
+      background: var(--brand-espresso);
+    }
+
+    .cart-count {
+      background: var(--amber-bright);
+      color: var(--brand-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .header-sub-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
       flex-wrap: wrap;
     }
-    .share-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--line);
-      background: #fafafa;
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .add-dish-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: none;
-      background: var(--brand-orange);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 9px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .add-dish-btn:hover { background: var(--brand-orange-dark); }
 
-    /* Search & Categories */
-    .search-box {
+    /* Search Bar */
+    .search-bar-wrap {
+      padding-bottom: 12px;
+    }
+
+    .search-input {
       width: 100%;
-      border: 1.5px solid #d97706;
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.95rem;
-      padding: 11px 16px;
+      padding: 10px 16px;
       border-radius: 999px;
+      background: #F5F5F4;
+      border: 1px solid var(--border);
+      color: var(--text-dark);
+      font-size: 13.5px;
       outline: none;
     }
-    .category-row {
+
+    .search-input:focus {
+      background: #FFFFFF;
+      border-color: var(--amber);
+    }
+
+    /* Categories Navigation */
+    .cat-nav {
+      border-top: 1px solid #F5F5F4;
+      background: #FFFFFF;
+    }
+
+    .cat-tabs {
       display: flex;
+      align-items: center;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding: 10px 0;
       scrollbar-width: none;
     }
-    .category-row::-webkit-scrollbar { display: none; }
-    .cat-pill {
-      white-space: nowrap;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.88rem;
+
+    .cat-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 8px 15px;
       border-radius: 999px;
-      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: #F5F5F4;
+      color: var(--text-muted);
+      border: 1px solid transparent;
     }
-    .cat-pill.active {
-      background: #18181b;
-      color: #ffffff;
-      border-color: #18181b;
+
+    .cat-tab.active {
+      background: var(--brand-dark);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
     }
 
     /* Hero Banner */
-    .hero-card {
-      margin-top: 18px;
-      background: var(--hero-bg);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 24px 20px;
-      box-shadow: 0 10px 24px rgba(24, 24, 27, 0.08);
+    .hero-section {
+      padding: 20px 0 10px;
     }
+
+    .hero-card {
+      background: linear-gradient(135deg, #1C1917 0%, #292524 62%, #44403C 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 30px 34px;
+      }
+    }
+
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--hero-badge);
-      color: var(--hero-gold);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .hero-card h2 {
-      font-size: 1.75rem;
-      line-height: 1.18;
-      font-weight: 800;
+      background: rgba(245, 158, 11, 0.2);
+      color: #FCD34D;
+      font-size: 12px;
+      font-weight: 700;
       margin-bottom: 12px;
     }
-    .hero-card p {
-      color: #d6d3d1;
-      font-size: 0.95rem;
-      max-width: 680px;
+
+    .hero-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      line-height: 1.24;
+      margin-bottom: 10px;
     }
 
-    /* Sync Bar */
-    .meta-bar {
-      margin-top: 14px;
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 33px;
+      }
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: #D6D3D1;
+      max-width: 600px;
+    }
+
+    .hero-box {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      min-width: 260px;
+    }
+
+    .hero-box-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FCD34D;
+      margin-bottom: 6px;
+    }
+
+    .hero-box-text {
+      font-size: 12.5px;
+      color: #E7E5E4;
+      margin-bottom: 13px;
+    }
+
+    .btn-hero {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: var(--amber-bright);
+      color: var(--brand-dark);
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-hero.whatsapp {
+      background: var(--whatsapp);
+      color: var(--brand-dark);
+    }
+
+    /* Main Menu Section */
+    .main-section {
+      flex: 1;
+      padding: 20px 0 44px;
+    }
+
+    .section-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-    .sync-tag {
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: #dcfce7;
-      color: #166534;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    /* Menu Grid & Cards */
-    .menu-grid {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 16px;
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      color: var(--brand-dark);
     }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .count-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #E7E5E4;
+      color: var(--text-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
     .dish-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
+    }
+
+    .dish-img-wrap {
+      position: relative;
+      height: 205px;
+      background: var(--bg-sand);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .dish-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dish-cat-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(28, 25, 23, 0.86);
+      color: #FCD34D;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    [dir="rtl"] .dish-cat-tag {
+      left: auto;
+      right: 10px;
+    }
+
+    .dish-custom-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--amber-bright);
+      color: var(--brand-dark);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [dir="rtl"] .dish-custom-tag {
+      right: auto;
+      left: 10px;
+    }
+
+    .dish-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dish-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .dish-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    /* Admin Secret Box inside Card */
+    .admin-secret-card {
+      background: var(--amber-soft);
+      border: 1.5px dashed var(--amber);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .admin-secret-header {
+      font-weight: 800;
+      color: #92400E;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .admin-secret-text {
+      color: #451A03;
+      white-space: pre-line;
+      margin-bottom: 4px;
+    }
+
+    .admin-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-edit-dish {
+      flex: 1;
+      padding: 9px;
+      border-radius: var(--radius-sm);
+      background: #FEF3C7;
+      color: #92400E;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .btn-del-dish {
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .btn-order-card {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--brand-dark);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-order-card:hover {
+      background: var(--brand-espresso);
+    }
+
+    /* Empty State */
+    .empty-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--brand-dark);
+      color: #A8A29E;
+      padding: 26px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    .dish-img {
-      width: 100%;
-      height: 155px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      background: #f4f4f5;
-    }
-    .cat-tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--brand-orange-dark);
-      background: #fef3c7;
-      padding: 2px 9px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .dish-name { font-size: 1.1rem; font-weight: 800; }
-    .dish-desc { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
-    .dish-price { font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-top: 8px; }
 
-    .custom-box {
-      background: #fafaf9;
-      border: 1px dashed #d4d4d8;
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.84rem;
+    .footer-wa {
+      color: #FBBF24;
+      font-weight: 700;
+      text-decoration: none;
+      direction: ltr;
     }
-    .addons-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .addons-row label {
-      display: inline-flex;
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(28, 25, 23, 0.65);
+      display: none;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      background: #FFFFFF;
+      z-index: 5;
+    }
+
+    .modal-header.dark {
+      background: var(--brand-dark);
+      color: #FFFFFF;
+      border-bottom: none;
+      padding: 22px 24px;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #F5F5F4;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-header.dark .modal-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .modal-body {
+      padding: 22px 24px 24px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #F5F5F4;
+      border: 1.5px solid var(--border);
+      color: var(--text-dark);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      background: #FFFFFF;
+      border-color: var(--amber);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .form-row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Addon Checkboxes in Detail Modal */
+    .addon-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: #FAFAF9;
+      margin-bottom: 8px;
       cursor: pointer;
+    }
+
+    .addon-option.checked {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+    }
+
+    .addon-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
       font-weight: 600;
     }
-    .custom-note-input {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.84rem;
-      background: #ffffff;
-    }
 
-    .card-actions {
+    .qty-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
-    .qty-ctrl {
-      display: inline-flex;
+
+    .qty-control {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      background: var(--pill-bg);
-      padding: 4px 8px;
-      border-radius: 999px;
+      background: #F5F5F4;
+      border-radius: var(--radius-md);
+      padding: 4px;
+      border: 1px solid var(--border);
     }
+
     .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: #18181b;
-      color: #ffffff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .add-cart-btn {
-      border: none;
-      background: var(--brand-orange);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.86rem;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .add-cart-btn:hover { background: var(--brand-orange-dark); }
-
-    /* Admin & Order Drawers/Panels */
-    .panel {
-      margin-top: 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .form-grid {
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-    }
-    .form-grid input, .form-grid select {
-      border: 1px solid var(--line);
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.9rem;
-      background: #ffffff;
-    }
-    .admin-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.9rem;
-    }
-    .del-btn {
-      border: none;
-      background: #fee2e2;
-      color: #991b1b;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text-dark);
     }
 
-    /* Bottom Order Bar */
-    .bottom-bar {
+    .qty-btn:hover {
+      background: #FFFFFF;
+    }
+
+    .qty-val {
+      min-width: 32px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #F5F5F4;
+      padding: 5px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .auth-tab.active {
+      background: #FFFFFF;
+      color: var(--brand-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #FCA5A5;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      padding: 12px 16px;
-      z-index: 40;
+      inset: 0;
+      z-index: 55;
+      background: rgba(28, 25, 23, 0.62);
+      display: none;
+      justify-content: flex-end;
     }
-    .bottom-inner {
-      max-width: 980px;
-      margin: 0 auto;
+
+    .drawer-backdrop.open {
       display: flex;
-      flex-wrap: wrap;
+    }
+
+    .drawer-panel {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      background: #FAFAF9;
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .cart-item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .cart-item-bottom {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
     }
-    .wa-order-btn {
-      background: var(--wa-green);
-      color: #ffffff;
-      border: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 10px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .wa-order-btn:hover { background: var(--wa-green-dark); }
 
-    .hidden { display: none; }
-    .rtl { direction: rtl; text-align: right; }
+    .drawer-footer {
+      padding: 16px;
+      background: #F5F5F4;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-whatsapp-send {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--whatsapp);
+      color: var(--brand-dark);
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-whatsapp-send:hover {
+      background: #22C55E;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--brand-dark);
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      display: flex;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .photo-preview-box {
+      width: 100%;
+      height: 160px;
+      border-radius: var(--radius-md);
+      border: 2px dashed #D6D3D1;
+      background: var(--bg-sand);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .photo-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .admin-addon-row {
+      display: grid;
+      grid-template-columns: 1fr 38px;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .share-box-card {
+      background: #FAFAF9;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .share-link-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .guide-step {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      color: var(--text-dark);
+    }
+
+    .guide-step strong {
+      color: #92400E;
+      display: block;
+      margin-bottom: 2px;
+    }
   </style>
 </head>
 <body>
-  <!-- Top Direct WhatsApp & Admin Mode Strip -->
-  <div class="kitchen-strip">
-    <div class="kitchen-strip-inner">
-      <div class="wa-live-row">
-        <span class="live-dot"></span>
-        <span>Direct Kitchen Orders via WhatsApp: <strong>+971 50 891 8522</strong></span>
-      </div>
-      <span id="adminModeBadge" class="admin-badge hidden">👑 Admin Kitchen Mode</span>
+
+  <!-- Top Status Bar -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="live-dot"></span>
+      <span><span data-i18n="topWhatsappLabel">Direct Kitchen Orders via WhatsApp:</span> <strong class="top-phone">+971 50 891 8522</strong></span>
     </div>
+    <div id="roleBadge" class="role-badge" data-i18n="guestView">Customer Menu View</div>
   </div>
 
-  <!-- Header -->
-  <header class="main-header">
-    <div class="header-inner">
-      <div class="brand-row">
-        <div class="brand-left">
-          <div class="logo-box" aria-hidden="true">👨‍🍳</div>
-          <div>
-            <div class="brand-title">coo_king</div>
-            <div class="brand-sub">HOMEMADE &amp; FRESH</div>
+  <!-- Smooth-Scrolling Non-Sticky Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <button type="button" id="brandHomeBtn" class="brand-btn">
+          <!-- Cartoon Chef Mascot SVG Logo Inspired by User Portrait -->
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="ckBadgeBg" cx="45%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#3A322D" />
+                  <stop offset="100%" stop-color="#1C1917" />
+                </radialGradient>
+                <linearGradient id="ckGoldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FCD34D" />
+                  <stop offset="100%" stop-color="#D97706" />
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="55" fill="url(#ckBadgeBg)" stroke="url(#ckGoldRing)" stroke-width="3.5" />
+              <!-- Chef Apron & Collar -->
+              <path d="M27 104 C29 84, 42 77, 60 77 C78 77, 91 84, 93 104 Z" fill="#292524" stroke="#F59E0B" stroke-width="2" />
+              <path d="M44 78 L60 95 L76 78" fill="none" stroke="#FAF7F2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Neck & Face -->
+              <rect x="53" y="67" width="14" height="13" rx="6" fill="#D69E76" />
+              <ellipse cx="60" cy="55" rx="18" ry="20" fill="#E0AA82" />
+              <ellipse cx="41.5" cy="56" rx="3.2" ry="5" fill="#D69E76" />
+              <ellipse cx="78.5" cy="56" rx="3.2" ry="5" fill="#D69E76" />
+              <!-- Full Dark Beard & Mustache -->
+              <path d="M42 54 C42 69, 49 77, 60 77 C71 77, 78 69, 78 54 C75 61, 70 64, 66 63 C63 62, 61 61, 60 61 C59 61, 57 62, 54 63 C50 64, 45 61, 42 54 Z" fill="#1E1B18" />
+              <path d="M51 61 C54 58, 58 58, 60 60 C62 58, 66 58, 69 61 C66 62, 62 62, 60 61 C58 62, 54 62, 51 61 Z" fill="#1E1B18" />
+              <path d="M54 67 Q60 72 66 67" fill="none" stroke="#FDBA74" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Eyes & Eyebrows -->
+              <circle cx="53.5" cy="53" r="2.7" fill="#1C1917" />
+              <circle cx="66.5" cy="53" r="2.7" fill="#1C1917" />
+              <circle cx="54.3" cy="52.1" r="0.9" fill="#FFFFFF" />
+              <circle cx="67.3" cy="52.1" r="0.9" fill="#FFFFFF" />
+              <path d="M49 48.5 Q53.5 46.5 57 48.5" fill="none" stroke="#1E1B18" stroke-width="2" stroke-linecap="round" />
+              <path d="M63 48.5 Q66.5 46.5 71 48.5" fill="none" stroke="#1E1B18" stroke-width="2" stroke-linecap="round" />
+              <!-- Hair & White Chef Toque -->
+              <path d="M42 48 C41 40, 48 35, 57 36 C65 34, 76 36, 79 44 C75 41, 68 41, 61 43 C54 45, 47 45, 42 48 Z" fill="#1E1B18" />
+              <path d="M43 39 C38 35, 40 23, 50 23 C53 16, 67 16, 70 23 C80 23, 82 35, 77 39 Z" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" />
+              <rect x="44" y="36" width="32" height="6" rx="3" fill="#F5F5F4" stroke="#D6D3D1" stroke-width="1.2" />
+              <!-- Kitchen Whisk Accent -->
+              <circle cx="94" cy="92" r="12" fill="#D97706" stroke="#1C1917" stroke-width="2" />
+              <circle cx="92" cy="91" r="5" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+              <line x1="96" y1="95" x2="101" y2="100" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
           </div>
-        </div>
+          <div>
+            <span class="brand-title">coo<span>_</span>king</span>
+            <span class="brand-sub" data-i18n="brandTagline">Homemade &amp; Fresh</span>
+          </div>
+        </button>
 
-        <div class="top-actions">
-          <select id="langSelect" class="lang-select" aria-label="Language">
+        <div class="header-actions">
+          <!-- 4-Language Switcher -->
+          <select id="languageSelect" class="lang-select" aria-label="Language">
             <option value="en">English</option>
-            <option value="ar">العربية</option>
-            <option value="ml">മലയാളം</option>
-            <option value="hi">हिन्दी</option>
+            <option value="ar">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</option>
+            <option value="ml">&#3374;&#3378;&#3375;&#3390;&#3379;&#3330;</option>
+            <option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option>
           </select>
-          <button type="button" id="adminBtn" class="pill-btn">👤 <span id="adminBtnText">Admin</span></button>
+
+          <button type="button" id="authOpenBtn" class="btn-pill btn-light">
+            <span>&#128100;</span>
+            <span id="authBtnLabel">Login</span>
+          </button>
+
+          <button type="button" id="cartOpenBtn" class="btn-pill btn-dark">
+            <span>&#128717;</span>
+            <span data-i18n="orderBtn">Order</span>
+            <span id="cartBadge" class="cart-count">0</span>
+          </button>
         </div>
       </div>
 
-      <button type="button" id="orderSummaryToggle" class="order-pill">
-        <span>🛍️</span>
-        <span id="orderBtnLabel">Order</span>
-        <span id="orderCountBadge" class="order-count">0</span>
-      </button>
+      <!-- Secondary Action Bar (Share & Admin Add Dish) -->
+      <div class="header-sub-actions">
+        <button type="button" id="shareMenuBtn" class="btn-pill btn-light">
+          <span>&#128279;</span>
+          <span data-i18n="shareMenu">Share</span>
+        </button>
 
-      <div class="secondary-bar">
-        <button type="button" id="shareBtn" class="share-btn">🔗 <span id="shareBtnText">Share</span></button>
-        <button type="button" id="addDishQuickBtn" class="add-dish-btn">+ <span id="addDishBtnText">Add Dish</span></button>
+        <button type="button" id="adminAddDishBtn" class="btn-pill btn-amber hidden">
+          <span>+</span>
+          <span data-i18n="addDish">Add Dish</span>
+        </button>
       </div>
 
-      <input
-        type="search"
-        id="searchInput"
-        class="search-box"
-        placeholder="Search dishes (e.g., Rigag, Karak, Salad)..."
-      />
-
-      <div id="categoryRow" class="category-row">
-        <button type="button" class="cat-pill active" data-cat="All Menu">🍽️ All Menu</button>
-        <button type="button" class="cat-pill" data-cat="Breakfast">☕ Breakfast</button>
-        <button type="button" class="cat-pill" data-cat="Lunch">🍲 Lunch</button>
-        <button type="button" class="cat-pill" data-cat="Dinner">🍛 Dinner</button>
-        <button type="button" class="cat-pill" data-cat="Desserts">🍮 Desserts</button>
-        <button type="button" class="cat-pill" data-cat="Drinks & Salads">🥗 Drinks &amp; Salads</button>
+      <!-- Search Bar -->
+      <div class="search-bar-wrap">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="Search dishes (e.g., Rigag, Karak, Salad)..."
+        />
       </div>
     </div>
+
+    <!-- Categories Navigation -->
+    <nav class="cat-nav">
+      <div class="container">
+        <div id="categoryTabs" class="cat-tabs">
+          <button type="button" class="cat-tab active" data-cat="All">&#127869; All Menu</button>
+          <button type="button" class="cat-tab" data-cat="Breakfast">&#9749; Breakfast</button>
+          <button type="button" class="cat-tab" data-cat="Lunch">&#127835; Lunch</button>
+          <button type="button" class="cat-tab" data-cat="Dinner">&#127860; Dinner</button>
+          <button type="button" class="cat-tab" data-cat="Desserts, Sweet & Cakes">&#127856; Desserts, Sweet &amp; Cakes</button>
+          <button type="button" class="cat-tab" data-cat="Drinks">&#129380; Drinks</button>
+          <button type="button" class="cat-tab" data-cat="Salad">&#129367; Salad</button>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <!-- Main Content -->
-  <main class="wrap">
-    <!-- Hero Card -->
-    <section class="hero-card">
-      <div class="hero-badge">✨ <span id="heroBadgeText">Freshly Prepared to Order</span></div>
-      <h2 id="heroTitle">Crafted in our kitchen, delivered to your doorstep.</h2>
-      <p id="heroDesc">
-        Explore Breakfast, Lunch, Dinner, Desserts, Drinks &amp; Salads. Customize selected favorites like Rigag with Egg, Cheese, or Chips and send your order straight to WhatsApp.
-      </p>
-    </section>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-card">
+        <div>
+          <div class="hero-badge">&#10024; <span data-i18n="heroBadge">Freshly Prepared to Order</span></div>
+          <h1 class="hero-title" data-i18n="heroTitle">Crafted in our kitchen, delivered to your doorstep.</h1>
+          <p class="hero-desc" data-i18n="heroSubtitle">
+            Explore Breakfast, Lunch, Dinner, Desserts, Drinks &amp; Salads. Customize selected favorites like Rigag with Egg, Cheese, or Chips and send your order straight to WhatsApp.
+          </p>
+        </div>
 
-    <div class="meta-bar">
-      <span id="syncStatus" class="sync-tag">Syncing with Firebase (cooking-4ddbd)...</span>
-      <span id="visibleCountText" style="font-size:0.85rem;color:var(--muted);"></span>
+        <div class="hero-box">
+          <div id="heroGuestBox">
+            <div class="hero-box-title" data-i18n="heroWelcomeTitle">Welcome to coo_king</div>
+            <p class="hero-box-text" data-i18n="heroWelcomeDesc">Sign in with your email to order faster, or access Admin Kitchen mode.</p>
+            <button type="button" id="heroLoginBtn" class="btn-hero" data-i18n="signInRegister">Sign In / Register</button>
+          </div>
+
+          <div id="heroAdminBox" class="hidden">
+            <div class="hero-box-title">&#128081; <span data-i18n="adminKitchenMode">Admin Kitchen Mode</span></div>
+            <p class="hero-box-text" data-i18n="heroAdminDesc">Secret recipes &amp; ingredients are visible only to you. Customers see photos &amp; customizations.</p>
+            <button type="button" id="heroAddDishBtn" class="btn-hero">&#128247; <span data-i18n="uploadNewDish">Upload New Dish</span></button>
+          </div>
+
+          <div id="heroCustomerBox" class="hidden">
+            <div class="hero-box-title">&#9989; <span data-i18n="customerAccount">Customer Account</span></div>
+            <p id="heroCustomerEmail" class="hero-box-text">customer@email.com</p>
+            <button type="button" id="heroCartBtn" class="btn-hero whatsapp">&#128172; <span data-i18n="reviewAndOrder">Review &amp; Order</span></button>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <!-- Menu Grid -->
-    <section id="menuGrid" class="menu-grid"></section>
+  <!-- Main Menu Grid -->
+  <main class="main-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="categoryHeading" class="section-title" data-i18n="allMenuItems">All Menu Items</h2>
+          <p class="section-sub" data-i18n="menuSubtitle">Select any dish to add to your WhatsApp order or customize selected favorites</p>
+        </div>
+        <span id="dishCountPill" class="count-pill">6 dishes</span>
+      </div>
 
-    <!-- Selected Order Items Drawer -->
-    <section id="orderDrawer" class="panel hidden">
-      <h3 style="margin-bottom:10px;">Your Order Bag</h3>
-      <div id="orderItemsList"></div>
-    </section>
+      <div id="menuGrid" class="menu-grid"></div>
 
-    <!-- Admin Panel -->
-    <section id="adminPanel" class="panel hidden">
-      <h3>Admin Menu Manager (Firebase Realtime DB)</h3>
-      <p style="font-size:0.85rem;color:var(--muted);margin-top:4px;">
-        Add or remove dishes across all categories. Changes sync live to <code>cooking-4ddbd</code>.
-      </p>
-      <form id="addDishForm" class="form-grid">
-        <input type="text" id="newDishName" placeholder="Dish name (e.g. Karak Zafran)" required />
-        <input type="number" step="0.5" id="newDishPrice" placeholder="Price (AED)" required />
-        <select id="newDishCat">
-          <option value="Breakfast">Breakfast</option>
-          <option value="Lunch">Lunch</option>
-          <option value="Dinner">Dinner</option>
-          <option value="Desserts">Desserts</option>
-          <option value="Drinks & Salads">Drinks &amp; Salads</option>
-        </select>
-        <input type="url" id="newDishImg" placeholder="Image URL (optional)" />
-        <input type="text" id="newDishDesc" placeholder="Short description" />
-        <button type="submit" class="add-dish-btn" style="justify-content:center;">Save to Menu</button>
-      </form>
-      <div id="adminDishList" style="margin-top:14px;"></div>
-    </section>
+      <div id="emptyState" class="empty-box hidden">
+        <div style="font-size: 40px; margin-bottom: 10px;">&#127869;</div>
+        <h3 style="margin-bottom: 6px;" data-i18n="noDishesFound">No dishes found</h3>
+        <p style="font-size: 13px; color: #78716C; margin-bottom: 14px;" data-i18n="noDishesDesc">Try selecting another category or clearing your search filter.</p>
+        <button type="button" id="resetFilterBtn" class="btn-pill btn-dark" data-i18n="showAllDishes">Show All Dishes</button>
+      </div>
+    </div>
   </main>
 
-  <!-- Fixed Bottom WhatsApp Bar -->
-  <div class="bottom-bar">
-    <div class="bottom-inner">
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <div>
-        <strong id="cartSummaryText">Items: 0 | Total: 0.00 AED</strong>
-        <div style="font-size:0.78rem;color:var(--muted);">WhatsApp: +971 50 891 8522</div>
+        <strong style="color: #FFFFFF; font-family: Georgia, serif; font-size: 18px;" dir="ltr">coo<span style="color: #F59E0B;">_</span>king</strong>
       </div>
-      <button type="button" id="sendWhatsappBtn" class="wa-order-btn">Send Order via WhatsApp</button>
+      <div>
+        <span data-i18n="whatsappDirectLabel">WhatsApp Direct Orders:</span>
+        <a href="https://wa.me/971508918522" target="_blank" rel="noopener noreferrer" class="footer-wa">+971 50 891 8522</a>
+      </div>
+      <div>&copy; 2026 coo_king Kitchen</div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: DISH DETAIL & CUSTOMIZATION (PLUS ADMIN SECRET RECIPE) -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <strong id="detailCatTag" style="font-size: 12px; color: var(--amber); text-transform: uppercase;">Category</strong>
+        <button type="button" id="closeDetailBtn" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="photo-preview-box" style="height: 210px; border: none; margin-bottom: 14px;">
+          <img id="detailImg" src="" alt="Dish" />
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <h3 id="detailName" style="font-family: Georgia, serif; font-size: 22px;">Dish Name</h3>
+        </div>
+
+        <p id="detailDesc" style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;"></p>
+
+        <!-- ADMIN ONLY SECRET RECIPE BOX -->
+        <div id="detailSecretBox" class="admin-secret-card hidden" style="margin-bottom: 16px;">
+          <div class="admin-secret-header">&#128274; <span data-i18n="adminOnlySecretTitle">Admin Only: Ingredients &amp; Recipe</span></div>
+          <div style="margin-top: 6px;">
+            <strong data-i18n="ingredientsLabel">Ingredients:</strong>
+            <p id="detailIngredients" class="admin-secret-text"></p>
+          </div>
+          <div style="margin-top: 6px;">
+            <strong data-i18n="recipeLabel">Preparation Recipe:</strong>
+            <p id="detailRecipe" class="admin-secret-text"></p>
+          </div>
+        </div>
+
+        <!-- Add-ons (Shown only when allowed for this dish) -->
+        <div id="detailAddonsWrap" class="form-group">
+          <label class="form-label" data-i18n="customizeDishLabel">Customize Your Dish (Optional Add-ons)</label>
+          <div id="detailAddonsList"></div>
+        </div>
+
+        <!-- Special Kitchen Note -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="specialInstructionsLabel">Special Instructions (Optional)</label>
+          <input type="text" id="detailNoteInput" class="form-input" data-i18n-placeholder="specialInstructionsPlaceholder" placeholder="e.g., Extra crispy, less spicy..." />
+        </div>
+
+        <!-- Quantity & Add -->
+        <div class="qty-bar">
+          <div class="qty-control">
+            <button type="button" id="detailMinusBtn" class="qty-btn">-</button>
+            <span id="detailQtyVal" class="qty-val">1</span>
+            <button type="button" id="detailPlusBtn" class="qty-btn">+</button>
+          </div>
+          <button type="button" id="detailAddOrderBtn" class="btn-pill btn-dark" style="flex: 1; justify-content: center; padding: 13px 16px;">
+            <span>+</span>
+            <span data-i18n="addToOrderBtn">Add to Order</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Firebase Compat SDKs -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <!-- MODAL 2: ADMIN ADD / EDIT DISH + PHOTO UPLOAD + SECRET RECIPE -->
+  <div id="adminDishModal" class="modal-backdrop">
+    <div class="modal-panel" style="max-width: 580px;">
+      <div class="modal-header">
+        <div>
+          <span style="font-size: 11px; font-weight: 800; color: var(--amber); text-transform: uppercase;" data-i18n="kitchenStudio">Kitchen Studio</span>
+          <h3 id="adminDishModalTitle" style="font-family: Georgia, serif; font-size: 19px;" data-i18n="addNewDishModalTitle">Add New Menu Dish</h3>
+        </div>
+        <button type="button" id="closeAdminDishBtn" class="modal-close">&times;</button>
+      </div>
 
+      <form id="adminDishForm" class="modal-body">
+        <input type="hidden" id="editDishId" value="" />
+
+        <!-- Photo Upload from Device -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="foodPhotoLabel">Food Photo (Shared on Public Menu)</label>
+          <div class="photo-preview-box">
+            <img id="adminPhotoPreview" src="" alt="Preview" class="hidden" />
+            <div id="adminPhotoPlaceholder" style="text-align: center; color: #78716C; font-size: 12px;">
+              <div style="font-size: 28px; margin-bottom: 4px;">&#128247;</div>
+              <span data-i18n="choosePhotoBtn">Choose Photo from Device</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <label class="btn-pill btn-dark" style="cursor: pointer;">
+              <span>&#128247;</span>
+              <span data-i18n="choosePhotoBtn">Choose Photo from Device</span>
+              <input type="file" id="dishPhotoFile" accept="image/*" style="display: none;" />
+            </label>
+            <input type="url" id="dishPhotoUrl" class="form-input" style="flex: 1; min-width: 180px;" data-i18n-placeholder="photoUrlPlaceholder" placeholder="Or paste image URL..." />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" data-i18n="dishNameLabel">Dish Name *</label>
+            <input type="text" id="dishNameField" class="form-input" required placeholder="e.g., Traditional Rigag" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="menuCategoryLabel">Menu Page / Category *</label>
+            <select id="dishCatField" class="form-select" required>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Desserts, Sweet & Cakes">Desserts, Sweet &amp; Cakes</option>
+              <option value="Drinks">Drinks</option>
+              <option value="Salad">Salad</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="publicDescLabel">Public Menu Description</label>
+          <input type="text" id="dishDescField" class="form-input" placeholder="Freshly prepared..." />
+        </div>
+
+        <!-- Per-Dish Customization Toggle & Add-on Builder -->
+        <div class="form-group" style="background: #FAFAF9; border: 1px solid var(--border); padding: 12px; border-radius: var(--radius-md);">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--brand-dark); cursor: pointer;">
+            <input type="checkbox" id="allowCustomToggle" />
+            <span data-i18n="allowCustomToggleLabel">Allow Customization for this dish</span>
+          </label>
+
+          <div id="customBuilderBody" class="hidden" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <label class="form-label" style="margin: 0;" data-i18n="customOptionsBuilderTitle">Customization Options (Add-ons)</label>
+              <button type="button" id="addAddonRowBtn" style="font-size: 12px; font-weight: 700; color: var(--amber);">+ <span data-i18n="addOptionBtn">Add Option</span></button>
+            </div>
+            <p style="font-size: 11px; color: var(--text-light); margin-bottom: 8px;" data-i18n="customOptionsHint">e.g., Egg, Cheese, Chips, Honey</p>
+            <div id="adminAddonsRows"></div>
+          </div>
+        </div>
+
+        <!-- PRIVATE ADMIN ONLY INGREDIENTS & RECIPE -->
+        <div class="form-group" style="background: var(--amber-soft); border: 1.5px solid var(--amber-border); padding: 13px; border-radius: var(--radius-md);">
+          <div style="font-size: 12px; font-weight: 800; color: #92400E; margin-bottom: 8px;">
+            &#128274; <span data-i18n="privateRecipeSectionTitle">Private Ingredients &amp; Recipe (Admin Only - Hidden from Customers)</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color: #78350F;" data-i18n="privateIngredientsLabel">Ingredients List (Private)</label>
+            <textarea id="dishIngredientsField" class="form-textarea" rows="2" placeholder="Write secret ingredients here..."></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" style="color: #78350F;" data-i18n="privateCookingStepsLabel">Cooking Recipe &amp; Steps (Private)</label>
+            <textarea id="dishRecipeField" class="form-textarea" rows="3" placeholder="Write preparation recipe steps here..."></textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+          <button type="button" id="cancelAdminDishBtn" class="btn-pill btn-light" data-i18n="cancelBtn">Cancel</button>
+          <button type="submit" class="btn-pill btn-dark" data-i18n="saveToMenuBtn">Save to Menu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: EMAIL & PASSWORD LOGIN / ACCOUNT MODAL + JSON BACKUP -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-panel" style="max-width: 420px; border-radius: 30px; overflow: hidden;">
+      <div class="modal-header dark">
+        <div>
+          <h3 style="font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 700; letter-spacing: -0.01em;">
+            <span dir="ltr">coo<span style="color: #F59E0B;">_</span>king</span> <span data-i18n="accountWord">Account</span>
+          </h3>
+          <p style="font-size: 13px; color: #D6D3D1; margin-top: 3px;" data-i18n="signInSubtitle">Sign in with Email &amp; Password</p>
+        </div>
+        <button type="button" id="closeAuthBtn" class="modal-close">&times;</button>
+      </div>
+
+      <!-- Logged In Profile -->
+      <div id="authProfileView" class="modal-body hidden">
+        <div style="background: #F5F5F4; border: 1px solid var(--border); padding: 14px; border-radius: var(--radius-md); margin-bottom: 14px;">
+          <strong id="profileEmailText" style="display: block; font-size: 14px; margin-bottom: 6px;">user@email.com</strong>
+          <span id="profileRoleTag" class="role-badge">Customer</span>
+        </div>
+
+        <div style="background: var(--amber-soft); border: 1px solid var(--amber-border); padding: 14px; border-radius: var(--radius-md); margin-bottom: 14px;">
+          <div style="font-size: 12px; font-weight: 800; color: #92400E; margin-bottom: 4px;" data-i18n="ownerAccessTitle">Kitchen Owner / Admin Access</div>
+          <p style="font-size: 12px; color: #78350F; margin-bottom: 10px;" data-i18n="ownerAccessDesc">
+            Admin mode lets you upload food photos, edit menu items, and view private ingredients &amp; recipes.
+          </p>
+          <div id="unlockAdminRow" style="display: flex; gap: 8px;">
+            <input type="password" id="profilePinInput" class="form-input" style="background: #FFFFFF;" data-i18n-placeholder="adminPinPlaceholder" placeholder="Admin PIN (8522)" />
+            <button type="button" id="unlockAdminBtn" class="btn-pill btn-amber" data-i18n="unlockAdminBtn">Unlock Admin</button>
+          </div>
+          <button type="button" id="switchCustomerBtn" class="btn-pill btn-light hidden" style="width: 100%;" data-i18n="switchToCustomerBtn">
+            Switch to Customer View (Preview Menu)
+          </button>
+        </div>
+
+        <!-- Menu Backup / Export & Import (JSON) -->
+        <div id="menuBackupBox" style="background: #F5F5F4; border: 1px solid var(--border); padding: 13px; border-radius: var(--radius-md); margin-bottom: 14px;">
+          <div style="font-size: 12px; font-weight: 800; color: var(--brand-dark); margin-bottom: 4px;" data-i18n="backupTitle">Menu Backup &amp; Other Devices</div>
+          <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;" data-i18n="backupDesc">
+            Browser storage (localStorage) stays on this device &amp; browser. Publish index.html online for a shared website link, or export/import a JSON backup to move dishes between devices.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" id="exportMenuBtn" class="btn-pill btn-light" style="flex: 1; font-size: 12px;" data-i18n="exportJsonBtn">Export Menu (JSON)</button>
+            <label class="btn-pill btn-light" style="flex: 1; font-size: 12px; cursor: pointer;" data-i18n="importJsonBtn">
+              Import Menu (JSON)
+              <input type="file" id="importMenuFile" accept=".json,application/json" style="display: none;" />
+            </label>
+          </div>
+          <textarea id="backupJsonArea" class="form-textarea hidden" rows="3" style="margin-top: 8px; font-size: 11px;" readonly></textarea>
+        </div>
+
+        <button type="button" id="logoutBtn" class="btn-pill" style="width: 100%; background: var(--danger-soft); color: var(--danger);" data-i18n="signOutBtn">
+          Sign Out
+        </button>
+      </div>
+
+      <!-- Login / Register Form -->
+      <div id="authFormView" class="modal-body">
+        <div class="auth-tabs">
+          <button type="button" id="tabSignIn" class="auth-tab active" data-i18n="signInTab">Sign In</button>
+          <button type="button" id="tabRegister" class="auth-tab" data-i18n="createAccountTab">Create Account</button>
+        </div>
+
+        <form id="authForm">
+          <div class="form-group">
+            <label class="form-label" data-i18n="emailLabel">EMAIL ADDRESS</label>
+            <input type="email" id="authEmailInput" class="form-input" required placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="passwordLabel">PASSWORD</label>
+            <input type="password" id="authPassInput" class="form-input" required minlength="4" data-i18n-placeholder="passwordPlaceholder" placeholder="Enter password" />
+          </div>
+
+          <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; color: var(--text-dark); cursor: pointer;">
+              <input type="checkbox" id="adminCheck" style="width: 17px; height: 17px; accent-color: #2563EB;" />
+              <span data-i18n="iAmAdminCheck">I am the Kitchen Admin (Owner)</span>
+            </label>
+            <div id="adminPinBox" class="hidden" style="margin-top: 10px;">
+              <input type="password" id="authPinInput" class="form-input" style="background: #FEF9C3; border-color: #FACC15;" data-i18n-placeholder="adminPinPlaceholder" placeholder="Enter Admin PIN: 8522" />
+            </div>
+          </div>
+
+          <div id="authErrorBox" class="alert-error"></div>
+
+          <button type="submit" id="authSubmitBtn" class="btn-pill btn-dark" style="width: 100%; padding: 14px; font-size: 15px; border-radius: 16px;" data-i18n="signInTab">
+            Sign In
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: SHARE MENU, OPTIONAL WHATSAPP SHARE & HOSTING GUIDE -->
+  <div id="shareModal" class="modal-backdrop">
+    <div class="modal-panel" style="max-width: 480px;">
+      <div class="modal-header dark">
+        <div>
+          <h3 style="font-family: Georgia, serif; font-size: 20px;" data-i18n="shareModalTitle">Share coo_king Website</h3>
+          <p style="font-size: 12px; color: #D6D3D1; margin-top: 2px;" data-i18n="shareModalSubtitle">Copy your menu link, send optionally on WhatsApp, or publish online</p>
+        </div>
+        <button type="button" id="closeShareModalBtn" class="modal-close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="shareEnvironmentAlert" class="admin-secret-card" style="margin-bottom: 14px;">
+          <div class="admin-secret-header">&#8505; <span id="shareEnvStatusTitle">Preview / Sandbox Link Notice</span></div>
+          <p id="shareEnvStatusDesc" class="admin-secret-text" style="margin-bottom: 0;"></p>
+        </div>
+
+        <div class="share-box-card">
+          <label class="form-label" style="margin-bottom: 4px;" data-i18n="shareLinkFieldLabel">Website Link or Menu Invite</label>
+          <input type="text" id="shareLinkField" class="form-input" style="background: #FFFFFF; font-size: 12.5px;" readonly />
+          <div class="share-link-row">
+            <button type="button" id="copyShareLinkBtn" class="btn-pill btn-dark" style="flex: 1;">
+              <span>&#128203;</span>
+              <span data-i18n="copyLinkBtn">Copy Link / Invite</span>
+            </button>
+            <button type="button" id="optionalWhatsappShareBtn" class="btn-pill" style="background: var(--whatsapp); color: var(--brand-dark);">
+              <span>&#128172;</span>
+              <span data-i18n="optionalWhatsappBtn">Share on WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="share-box-card" style="margin-bottom: 0; background: #FFFBEB; border-color: var(--amber-border);">
+          <div style="font-size: 12px; font-weight: 800; color: #92400E; margin-bottom: 8px;" data-i18n="hostingGuideTitle">
+            How to Publish index.html so Any Mobile Can Open &amp; Login
+          </div>
+          <div class="guide-step">
+            <strong>1. Netlify Drop (Fastest — 1 Minute)</strong>
+            <span>Save the code as <code>index.html</code>, open <strong>app.netlify.com/drop</strong> in your browser, and drop the file to get a public <code>https://...netlify.app</code> link.</span>
+          </div>
+          <div class="guide-step">
+            <strong>2. GitHub Pages (Free Permanent Link)</strong>
+            <span>Create a repository on <strong>github.com</strong>, upload <code>index.html</code>, and enable <strong>Settings &rarr; Pages</strong> to get a permanent public URL.</span>
+          </div>
+          <div class="guide-step" style="margin-bottom: 0;">
+            <strong>3. Vercel</strong>
+            <span>Import your project folder containing <code>index.html</code> on <strong>vercel.com</strong> to deploy a fast public web link.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER 5: CART & DIRECT WHATSAPP ORDER (+971 508918522) -->
+  <div id="cartDrawer" class="drawer-backdrop">
+    <div class="drawer-panel">
+      <div class="modal-header" style="background: var(--bg-cream);">
+        <div>
+          <h3 style="font-family: Georgia, serif; font-size: 20px;" data-i18n="yourOrderTitle">Your Order</h3>
+          <span style="font-size: 11px; color: var(--text-light);"><span data-i18n="directToWhatsapp">Direct to WhatsApp</span> (<span dir="ltr">+971 508918522</span>)</span>
+        </div>
+        <button type="button" id="closeCartBtn" class="modal-close">&times;</button>
+      </div>
+
+      <div id="cartItemsList" class="drawer-items"></div>
+
+      <div class="drawer-footer">
+        <div class="form-group" style="margin-bottom: 8px;">
+          <input type="text" id="custNameInput" class="form-input" style="background: #FFFFFF;" data-i18n-placeholder="yourNamePlaceholder" placeholder="Your Name *" />
+        </div>
+        <div class="form-group" style="margin-bottom: 10px;">
+          <input type="text" id="custAddressInput" class="form-input" style="background: #FFFFFF;" data-i18n-placeholder="deliveryAddressPlaceholder" placeholder="Delivery Area / Address or Pickup *" />
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <span style="font-size: 13px; font-weight: 600; color: var(--text-muted);" data-i18n="totalItemsLabel">Total Items</span>
+          <strong id="cartTotalItemsText" style="font-size: 16px;">0</strong>
+        </div>
+        <button type="button" id="sendWaBtn" class="btn-whatsapp-send">
+          <span>&#128172;</span>
+          <span data-i18n="sendWhatsappOrderBtn">Send Order on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-panel" style="max-width: 360px;">
+      <div class="modal-body">
+        <h4 id="confirmTitle" style="font-family: Georgia, serif; font-size: 18px; margin-bottom: 8px;">Delete Dish</h4>
+        <p id="confirmMsg" style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Are you sure?</p>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" id="confirmNoBtn" class="btn-pill btn-light" data-i18n="cancelBtn">Cancel</button>
+          <button type="button" id="confirmYesBtn" class="btn-pill" style="background: var(--danger); color: #FFFFFF;" data-i18n="deleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="toast"></div>
+
+  <!-- 100% Self-Contained Vanilla JS (Zero External Dependencies) -->
   <script>
-    const firebaseConfig = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "cooking-4ddbd.firebaseapp.com",
-      databaseURL: "https://cooking-4ddbd-default-rtdb.firebaseio.com",
-      projectId: "cooking-4ddbd",
-      storageBucket: "cooking-4ddbd.appspot.com",
-      messagingSenderId: "000000000000",
-      appId: "1:000000000000:web:cooking4ddbd"
-    };
+    (function () {
+      "use strict";
 
-    const WHATSAPP_NUMBER = "971508918522";
-    const ADMIN_PIN = "8522";
+      var WHATSAPP_PHONE = "971508918522";
+      var ADMIN_PIN = "8522";
+      var STORAGE_MENU = "coo_king_menu_v4";
+      var STORAGE_LANG = "coo_king_lang_v4";
+      var STORAGE_USERS = "coo_king_users_v4";
+      var STORAGE_SESSION = "coo_king_session_v4";
 
-    const I18N = {
-      en: {
-        admin: "Admin",
-        order: "Order",
-        share: "Share",
-        addDish: "Add Dish",
-        searchPlaceholder: "Search dishes (e.g., Rigag, Karak, Salad)...",
-        heroBadge: "Freshly Prepared to Order",
-        heroTitle: "Crafted in our kitchen, delivered to your doorstep.",
-        heroDesc: "Explore Breakfast, Lunch, Dinner, Desserts, Drinks & Salads. Customize selected favorites like Rigag with Egg, Cheese, or Chips and send your order straight to WhatsApp.",
-        sendWa: "Send Order via WhatsApp",
-        items: "Items",
-        total: "Total",
-        synced: "Live sync active (cooking-4ddbd)",
-        fallback: "Local menu active"
-      },
-      ar: {
-        admin: "الإدارة",
-        order: "الطلب",
-        share: "مشاركة",
-        addDish: "إضافة طبق",
-        searchPlaceholder: "ابحث عن طبق (مثل رقاق، كرك، سلطة)...",
-        heroBadge: "يُحضّر طازجاً عند الطلب",
-        heroTitle: "أطباق محضّرة في مطبخنا وتصل إلى باب منزلك.",
-        heroDesc: "تصفح الفطور، الغداء، العشاء، الحلويات، المشروبات والسلطات. خصّص أطباقك المفضلة مثل الرقاق بالبيض أو الجبن أو الشيبس وأرسل طلبك مباشرة عبر واتساب.",
-        sendWa: "إرسال الطلب عبر واتساب",
-        items: "الأصناف",
-        total: "المجموع",
-        synced: "المزامنة المباشرة مفعلة (cooking-4ddbd)",
-        fallback: "القائمة المحلية مفعلة"
-      },
-      ml: {
-        admin: "അഡ്മിൻ",
-        order: "ഓർഡർ",
-        share: "പങ്കിടുക",
-        addDish: "ഡിഷ് ചേർക്കുക",
-        searchPlaceholder: "വിഭവങ്ങൾ തിരയുക (ഉദാ: Rigag, Karak, Salad)...",
-        heroBadge: "ഓർഡർ അനുസരിച്ച് ഫ്രഷ് ആയി തയ്യാറാക്കുന്നു",
-        heroTitle: "ഞങ്ങളുടെ അടുക്കളയിൽ തയ്യാറാക്കി, നിങ്ങളുടെ വീട്ടുവാതിൽക്കൽ എത്തിക്കുന്നു.",
-        heroDesc: "Breakfast, Lunch, Dinner, Desserts, Drinks & Salads എന്നിവ കാണുക. Rigag-ൽ Egg, Cheese, Chips എന്നിവ ചേർത്ത് കസ്റ്റമൈസ് ചെയ്ത് നേരിട്ട് WhatsApp വഴി ഓർഡർ അയക്കുക.",
-        sendWa: "WhatsApp വഴി ഓർഡർ അയക്കുക",
-        items: "ഇനങ്ങൾ",
-        total: "ആകെ",
-        synced: "Firebase ലൈവ് സിങ്ക് സജീവം (cooking-4ddbd)",
-        fallback: "ലോക്കൽ മെനു സജീവം"
-      },
-      hi: {
-        admin: "एडमिन",
-        order: "ऑर्डर",
-        share: "शेयर",
-        addDish: "डिश जोड़ें",
-        searchPlaceholder: "डिश खोजें (जैसे Rigag, Karak, Salad)...",
-        heroBadge: "ऑर्डर पर ताज़ा तैयार किया जाता है",
-        heroTitle: "हमारी रसोई में तैयार, आपके दरवाज़े तक डिलीवरी।",
-        heroDesc: "Breakfast, Lunch, Dinner, Desserts, Drinks & Salads देखें। Rigag में Egg, Cheese या Chips जोड़कर कस्टमाइज़ करें और सीधे WhatsApp पर ऑर्डर भेजें।",
-        sendWa: "WhatsApp से ऑर्डर भेजें",
-        items: "आइटम",
-        total: "कुल",
-        synced: "लाइव सिंक सक्रिय (cooking-4ddbd)",
-        fallback: "लोकल मेनू सक्रिय"
-      }
-    };
+      var CATEGORIES = [
+        { id: "All", icon: "&#127869;" },
+        { id: "Breakfast", icon: "&#9749;" },
+        { id: "Lunch", icon: "&#127835;" },
+        { id: "Dinner", icon: "&#127860;" },
+        { id: "Desserts, Sweet & Cakes", icon: "&#127856;" },
+        { id: "Drinks", icon: "&#129380;" },
+        { id: "Salad", icon: "&#129367;" }
+      ];
 
-    const INITIAL_DISHES = [
-      { id: "rigag_classic", name: "Rigag", category: "Breakfast", price: 12, desc: "Crispy traditional flatbread — customize with Egg, Cheese, or Chips.", image: "", customizable: true },
-      { id: "khameer_dish", name: "Khameer", category: "Breakfast", price: 14, desc: "Soft aromatic spiced Emirati bread.", image: "", customizable: false },
-      { id: "chebab_dish", name: "Chebab", category: "Breakfast", price: 16, desc: "Golden saffron & cardamom pancakes.", image: "", customizable: false },
-      { id: "balaliyat_dish", name: "Balaliyat", category: "Breakfast", price: 18, desc: "Sweet cardamom vermicelli topped with egg.", image: "", customizable: false },
-      { id: "karak_chai", name: "Karak Tea", category: "Drinks & Salads", price: 6, desc: "Rich slow-brewed tea with cardamom & milk.", image: "", customizable: false },
-      { id: "majboos_lunch", name: "Chicken Majboos", category: "Lunch", price: 28, desc: "Fragrant spiced rice with tender chicken.", image: "", customizable: false },
-      { id: "mixed_grill_dinner", name: "Homestyle Dinner Platter", category: "Dinner", price: 32, desc: "Freshly cooked evening meal prepared to order.", image: "", customizable: false },
-      { id: "sweet_dessert", name: "Homemade Dessert", category: "Desserts", price: 15, desc: "Sweet treat crafted fresh in our kitchen.", image: "", customizable: false }
-    ];
-
-    let dishes = [...INITIAL_DISHES];
-    let selectedCategory = "All Menu";
-    let searchQuery = "";
-    let currentLang = "en";
-    let isAdmin = false;
-    let cart = []; // { key, dishId, name, basePrice, qty, addons: [], note: "" }
-
-    const menuGrid = document.getElementById("menuGrid");
-    const searchInput = document.getElementById("searchInput");
-    const categoryRow = document.getElementById("categoryRow");
-    const langSelect = document.getElementById("langSelect");
-    const adminBtn = document.getElementById("adminBtn");
-    const adminPanel = document.getElementById("adminPanel");
-    const adminModeBadge = document.getElementById("adminModeBadge");
-    const addDishQuickBtn = document.getElementById("addDishQuickBtn");
-    const addDishForm = document.getElementById("addDishForm");
-    const adminDishList = document.getElementById("adminDishList");
-    const shareBtn = document.getElementById("shareBtn");
-    const orderSummaryToggle = document.getElementById("orderSummaryToggle");
-    const orderDrawer = document.getElementById("orderDrawer");
-    const orderItemsList = document.getElementById("orderItemsList");
-    const orderCountBadge = document.getElementById("orderCountBadge");
-    const cartSummaryText = document.getElementById("cartSummaryText");
-    const sendWhatsappBtn = document.getElementById("sendWhatsappBtn");
-    const syncStatus = document.getElementById("syncStatus");
-    const visibleCountText = document.getElementById("visibleCountText");
-
-    function setLanguage(lang) {
-      currentLang = I18N[lang] ? lang : "en";
-      const t = I18N[currentLang];
-      document.body.classList.toggle("rtl", currentLang === "ar");
-      document.getElementById("adminBtnText").textContent = t.admin;
-      document.getElementById("orderBtnLabel").textContent = t.order;
-      document.getElementById("shareBtnText").textContent = t.share;
-      document.getElementById("addDishBtnText").textContent = t.addDish;
-      searchInput.placeholder = t.searchPlaceholder;
-      document.getElementById("heroBadgeText").textContent = t.heroBadge;
-      document.getElementById("heroTitle").textContent = t.heroTitle;
-      document.getElementById("heroDesc").textContent = t.heroDesc;
-      sendWhatsappBtn.textContent = t.sendWa;
-      renderAll();
-    }
-
-    function getFilteredDishes() {
-      return dishes.filter((d) => {
-        const matchesCat = selectedCategory === "All Menu" || d.category === selectedCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const matchesQuery =
-          !q ||
-          (d.name && d.name.toLowerCase().includes(q)) ||
-          (d.desc && d.desc.toLowerCase().includes(q)) ||
-          (d.category && d.category.toLowerCase().includes(q));
-        return matchesCat && matchesQuery;
-      });
-    }
-
-    function renderMenu() {
-      const list = getFilteredDishes();
-      visibleCountText.textContent = `${list.length} dish(es) shown`;
-      menuGrid.innerHTML = "";
-
-      if (!list.length) {
-        menuGrid.innerHTML = `<p style="color:var(--muted);">No matching dishes found.</p>`;
-        return;
-      }
-
-      list.forEach((dish) => {
-        const isRigag = dish.customizable || /rigag/i.test(dish.name || "");
-        const card = document.createElement("div");
-        card.className = "dish-card";
-        card.innerHTML = `
-          <div>
-            ${dish.image ? `<img class="dish-img" src="${dish.image}" alt="${dish.name}" />` : ""}
-            <span class="cat-tag">${dish.category || "Menu"}</span>
-            <div class="dish-name">${dish.name}</div>
-            <div class="dish-desc">${dish.desc || ""}</div>
-            <div class="dish-price">${Number(dish.price || 0).toFixed(2)} AED</div>
-          </div>
-
-          ${
-            isRigag
-              ? `
-            <div class="custom-box">
-              <div class="addons-row">
-                <label><input type="checkbox" class="addon-cb" data-dish="${dish.id}" value="Egg (+3 AED)" data-extra="3" /> Egg (+3 AED)</label>
-                <label><input type="checkbox" class="addon-cb" data-dish="${dish.id}" value="Cheese (+3 AED)" data-extra="3" /> Cheese (+3 AED)</label>
-                <label><input type="checkbox" class="addon-cb" data-dish="${dish.id}" value="Chips (+2 AED)" data-extra="2" /> Chips (+2 AED)</label>
-              </div>
-              <input type="text" class="custom-note-input" id="note_${dish.id}" placeholder="Extra note (e.g. extra crispy, spicy)..." />
-            </div>
-          `
-              : ""
-          }
-
-          <div class="card-actions">
-            <span style="font-size:0.82rem;color:var(--muted);">Freshly made</span>
-            <button type="button" class="add-cart-btn" onclick="addDishToCart('${dish.id}')">+ Add to Order</button>
-          </div>
-        `;
-        menuGrid.appendChild(card);
-      });
-    }
-
-    function addDishToCart(dishId) {
-      const dish = dishes.find((d) => d.id === dishId);
-      if (!dish) return;
-
-      const addons = [];
-      let extraCost = 0;
-      document.querySelectorAll(`.addon-cb[data-dish="${dishId}"]:checked`).forEach((cb) => {
-        addons.push(cb.value);
-        extraCost += Number(cb.dataset.extra || 0);
-      });
-
-      const noteInput = document.getElementById(`note_${dishId}`);
-      const note = noteInput ? noteInput.value.trim() : "";
-      const unitPrice = Number(dish.price || 0) + extraCost;
-      const key = `${dishId}__${addons.join("|")}__${note}`;
-
-      const existing = cart.find((item) => item.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          key,
-          dishId,
-          name: dish.name,
-          unitPrice,
-          qty: 1,
-          addons,
-          note
-        });
-      }
-
-      if (noteInput) noteInput.value = "";
-      document.querySelectorAll(`.addon-cb[data-dish="${dishId}"]:checked`).forEach((cb) => {
-        cb.checked = false;
-      });
-
-      renderCart();
-    }
-
-    function updateItemQty(key, delta) {
-      const idx = cart.findIndex((i) => i.key === key);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      renderCart();
-    }
-
-    function renderCart() {
-      const t = I18N[currentLang];
-      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
-      const totalAmount = cart.reduce((sum, i) => sum + i.qty * i.unitPrice, 0);
-
-      orderCountBadge.textContent = String(totalItems);
-      cartSummaryText.textContent = `${t.items}: ${totalItems} | ${t.total}: ${totalAmount.toFixed(2)} AED`;
-
-      if (!cart.length) {
-        orderItemsList.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">No items added yet.</p>`;
-        return;
-      }
-
-      orderItemsList.innerHTML = cart
-        .map(
-          (item) => `
-          <div class="admin-item">
-            <div>
-              <strong>${item.name}</strong> — ${(item.qty * item.unitPrice).toFixed(2)} AED
-              ${item.addons.length ? `<div style="font-size:0.8rem;color:var(--muted);">Add-ons: ${item.addons.join(", ")}</div>` : ""}
-              ${item.note ? `<div style="font-size:0.8rem;color:var(--muted);">Note: ${item.note}</div>` : ""}
-            </div>
-            <div class="qty-ctrl">
-              <button type="button" class="qty-btn" onclick="updateItemQty('${item.key}', -1)">-</button>
-              <span style="font-weight:700;">${item.qty}</span>
-              <button type="button" class="qty-btn" onclick="updateItemQty('${item.key}', 1)">+</button>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function renderAdminList() {
-      if (!isAdmin) return;
-      adminDishList.innerHTML = dishes
-        .map(
-          (d) => `
-          <div class="admin-item">
-            <div><strong>${d.name}</strong> (${d.category || "Menu"}) — ${Number(d.price || 0).toFixed(2)} AED</div>
-            <button type="button" class="del-btn" onclick="removeDish('${d.id}')">Delete</button>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function renderAll() {
-      renderMenu();
-      renderCart();
-      renderAdminList();
-    }
-
-    // Firebase Realtime DB Sync
-    let dbRef = null;
-    try {
-      firebase.initializeApp(firebaseConfig);
-      dbRef = firebase.database().ref("coo_king/menu");
-      dbRef.on(
-        "value",
-        (snap) => {
-          const val = snap.val();
-          if (val && typeof val === "object") {
-            dishes = Object.entries(val).map(([id, data]) => ({ id, ...data }));
-          } else {
-            dbRef.set(Object.fromEntries(INITIAL_DISHES.map((d) => [d.id, d])));
-          }
-          syncStatus.textContent = I18N[currentLang].synced;
-          renderAll();
+      var TRANSLATIONS = {
+        en: {
+          topWhatsappLabel: "Direct Kitchen Orders via WhatsApp:",
+          guestView: "Customer Menu View",
+          brandTagline: "Homemade & Fresh",
+          searchPlaceholder: "Search dishes (e.g., Rigag, Karak, Salad)...",
+          shareMenu: "Share",
+          addDish: "Add Dish",
+          orderBtn: "Order",
+          login: "Login",
+          admin: "Admin",
+          heroBadge: "Freshly Prepared to Order",
+          heroTitle: "Crafted in our kitchen, delivered to your doorstep.",
+          heroSubtitle: "Explore Breakfast, Lunch, Dinner, Desserts, Drinks & Salads. Customize selected favorites like Rigag with Egg, Cheese, or Chips and send your order straight to WhatsApp.",
+          heroWelcomeTitle: "Welcome to coo_king",
+          heroWelcomeDesc: "Sign in with your email to order faster, or access Admin Kitchen mode.",
+          signInRegister: "Sign In / Register",
+          adminKitchenMode: "Admin Kitchen Mode",
+          heroAdminDesc: "Secret recipes & ingredients are visible only to you. Customers see photos & customizations.",
+          uploadNewDish: "Upload New Dish",
+          customerAccount: "Customer Account",
+          reviewAndOrder: "Review & Order",
+          allMenuItems: "All Menu Items",
+          menuSubtitle: "Select any dish to add to your WhatsApp order or customize selected favorites",
+          dishSingular: "dish",
+          dishPlural: "dishes",
+          noDishesFound: "No dishes found",
+          noDishesDesc: "Try selecting another category or clearing your search filter.",
+          showAllDishes: "Show All Dishes",
+          whatsappDirectLabel: "WhatsApp Direct Orders:",
+          adminOnlySecretTitle: "Admin Only: Ingredients & Recipe",
+          ingredientsLabel: "Ingredients:",
+          recipeLabel: "Preparation Recipe:",
+          customizeDishLabel: "Customize Your Dish (Optional Add-ons)",
+          specialInstructionsLabel: "Special Instructions (Optional)",
+          specialInstructionsPlaceholder: "e.g., Extra crispy, less spicy...",
+          addToOrderBtn: "Add to Order",
+          kitchenStudio: "Kitchen Studio",
+          addNewDishModalTitle: "Add New Menu Dish",
+          editDishModalTitle: "Edit Menu Dish",
+          foodPhotoLabel: "Food Photo (Shared on Public Menu)",
+          choosePhotoBtn: "Choose Photo from Device",
+          photoUrlPlaceholder: "Or paste image URL...",
+          dishNameLabel: "Dish Name *",
+          menuCategoryLabel: "Menu Page / Category *",
+          publicDescLabel: "Public Menu Description",
+          allowCustomToggleLabel: "Allow Customization for this dish",
+          customOptionsBuilderTitle: "Customization Options (Add-ons)",
+          addOptionBtn: "Add Option",
+          customOptionsHint: "e.g., Egg, Cheese, Chips, Honey",
+          privateRecipeSectionTitle: "Private Ingredients & Recipe (Admin Only - Hidden from Customers)",
+          privateIngredientsLabel: "Ingredients List (Private)",
+          privateCookingStepsLabel: "Cooking Recipe & Steps (Private)",
+          cancelBtn: "Cancel",
+          saveToMenuBtn: "Save to Menu",
+          accountWord: "Account",
+          signInSubtitle: "Sign in with Email & Password",
+          ownerAccessTitle: "Kitchen Owner / Admin Access",
+          ownerAccessDesc: "Admin mode lets you upload food photos, edit menu items, and view private ingredients & recipes.",
+          adminPinPlaceholder: "Admin PIN (8522)",
+          unlockAdminBtn: "Unlock Admin",
+          switchToCustomerBtn: "Switch to Customer View (Preview Menu)",
+          signOutBtn: "Sign Out",
+          signInTab: "Sign In",
+          createAccountTab: "Create Account",
+          emailLabel: "EMAIL ADDRESS",
+          passwordLabel: "PASSWORD",
+          passwordPlaceholder: "Enter password",
+          iAmAdminCheck: "I am the Kitchen Admin (Owner)",
+          yourOrderTitle: "Your Order",
+          directToWhatsapp: "Direct to WhatsApp",
+          yourNamePlaceholder: "Your Name *",
+          deliveryAddressPlaceholder: "Delivery Area / Address or Pickup *",
+          totalItemsLabel: "Total Items",
+          sendWhatsappOrderBtn: "Send Order on WhatsApp",
+          deleteBtn: "Delete",
+          secretIngredientsBadge: "Secret Ingredients (Admin Only)",
+          editRecipeBtn: "Edit / Recipe",
+          customizableBadge: "Customizable",
+          customizeOrderBtn: "Customize & Order",
+          emptyBagTitle: "Your order bag is empty",
+          emptyBagDesc: "Tap any dish on the menu to add it to your WhatsApp order.",
+          shareCopiedLink: "Shareable link copied to clipboard!",
+          shareSandboxCopied: "Copied menu & WhatsApp invite text (no blob: URL). Publish index.html online for a permanent public link.",
+          shareModalTitle: "Share coo_king Website",
+          shareModalSubtitle: "Copy your menu link, send optionally on WhatsApp, or publish online",
+          shareLinkFieldLabel: "Website Link or Menu Invite",
+          copyLinkBtn: "Copy Link / Invite",
+          optionalWhatsappBtn: "Share on WhatsApp",
+          hostingGuideTitle: "How to Publish index.html so Any Mobile Can Open & Login",
+          backupTitle: "Menu Backup & Other Devices",
+          backupDesc: "Browser storage (localStorage) stays on this device & browser. Publish index.html online for a shared website link, or export/import a JSON backup to move dishes between devices.",
+          exportJsonBtn: "Export Menu (JSON)",
+          importJsonBtn: "Import Menu (JSON)",
+          cat_All: "All Menu",
+          cat_Breakfast: "Breakfast",
+          cat_Lunch: "Lunch",
+          cat_Dinner: "Dinner",
+          "cat_Desserts, Sweet & Cakes": "Desserts, Sweet & Cakes",
+          cat_Drinks: "Drinks",
+          cat_Salad: "Salad"
         },
-        () => {
-          syncStatus.textContent = I18N[currentLang].fallback;
+        ar: {
+          topWhatsappLabel: "طلبات المطبخ المباشرة عبر واتساب:",
+          guestView: "عرض قائمة الزبائن",
+          brandTagline: "طازج ومحضّر منزلياً",
+          searchPlaceholder: "ابحث عن الأطباق (مثل رقاق، كرك، سلطة)...",
+          shareMenu: "مشاركة",
+          addDish: "إضافة طبق",
+          orderBtn: "الطلب",
+          login: "دخول",
+          admin: "المدير",
+          heroBadge: "يُحضّر طازجاً حسب الطلب",
+          heroTitle: "يُطهى في مطبخنا بكل حب، ويصلك إلى باب منزلك.",
+          heroSubtitle: "استكشف الفطور، الغداء، العشاء، الحلويات، المشروبات والسلطات. خصص أطباقك المختارة مثل الرقاق بالبيض أو الجبن أو البطاطس وأرسل طلبك مباشرة إلى واتساب.",
+          heroWelcomeTitle: "مرحباً بك في coo_king",
+          heroWelcomeDesc: "سجّل الدخول ببريدك الإلكتروني للطلب بسرعة، أو ادخل وضع إدارة المطبخ.",
+          signInRegister: "تسجيل الدخول / إنشاء حساب",
+          adminKitchenMode: "وضع إدارة المطبخ (Admin)",
+          heroAdminDesc: "المكونات والوصفات السرية تظهر لك وحدك. الزبائن يرون الصور والإضافات فقط.",
+          uploadNewDish: "رفع طبق جديد",
+          customerAccount: "حساب زبون",
+          reviewAndOrder: "مراجعة وإرسال الطلب",
+          allMenuItems: "جميع أصناف القائمة",
+          menuSubtitle: "اختر أي طبق لإضافته إلى طلب واتساب أو تخصيص الإضافات للأطباق القابلة للتخصيص",
+          dishSingular: "طبق",
+          dishPlural: "أطباق",
+          noDishesFound: "لم يتم العثور على أطباق",
+          noDishesDesc: "جرّب اختيار قسم آخر أو مسح البحث.",
+          showAllDishes: "عرض جميع الأطباق",
+          whatsappDirectLabel: "طلبات واتساب المباشرة:",
+          adminOnlySecretTitle: "للمدير فقط: المكونات وطريقة التحضير",
+          ingredientsLabel: "المكونات:",
+          recipeLabel: "طريقة التحضير:",
+          customizeDishLabel: "خصص طبقك (إضافات اختيارية)",
+          specialInstructionsLabel: "ملاحظات خاصة للمطبخ (اختياري)",
+          specialInstructionsPlaceholder: "مثال: مقرمش زيادة، قليل البهارات...",
+          addToOrderBtn: "أضف إلى الطلب",
+          kitchenStudio: "استوديو المطبخ",
+          addNewDishModalTitle: "إضافة طبق جديد للقائمة",
+          editDishModalTitle: "تعديل الطبق والوصفة",
+          foodPhotoLabel: "صورة الطبق (تظهر في القائمة العامة)",
+          choosePhotoBtn: "اختر صورة من الجهاز",
+          photoUrlPlaceholder: "أو الصق رابط صورة...",
+          dishNameLabel: "اسم الطبق *",
+          menuCategoryLabel: "القسم / الصفحة *",
+          publicDescLabel: "وصف الطبق للزبائن",
+          allowCustomToggleLabel: "السماح بالتخصيص لهذا الطبق",
+          customOptionsBuilderTitle: "خيارات التخصيص للزبائن (الإضافات)",
+          addOptionBtn: "إضافة خيار",
+          customOptionsHint: "مثل: بيض، جبن، بطاطس، عسل",
+          privateRecipeSectionTitle: "المكونات والوصفة السرية (للمدير فقط - مخفي عن الزبائن)",
+          privateIngredientsLabel: "قائمة المكونات (خاص)",
+          privateCookingStepsLabel: "خطوات التحضير والوصفة (خاص)",
+          cancelBtn: "إلغاء",
+          saveToMenuBtn: "حفظ في القائمة",
+          accountWord: "حساب",
+          signInSubtitle: "تسجيل الدخول بالبريد الإلكتروني وكلمة المرور",
+          ownerAccessTitle: "دخول مالك المطبخ / المدير",
+          ownerAccessDesc: "يتيح لك وضع المدير رفع صور الطعام، تعديل القائمة، وعرض المكونات والوصفات السرية.",
+          adminPinPlaceholder: "رمز المدير (8522)",
+          unlockAdminBtn: "تفعيل وضع المدير",
+          switchToCustomerBtn: "التبديل إلى عرض الزبون (معاينة)",
+          signOutBtn: "تسجيل الخروج",
+          signInTab: "تسجيل الدخول",
+          createAccountTab: "إنشاء حساب",
+          emailLabel: "البريد الإلكتروني",
+          passwordLabel: "كلمة المرور",
+          passwordPlaceholder: "أدخل كلمة المرور",
+          iAmAdminCheck: "أنا مدير المطبخ (المالك)",
+          yourOrderTitle: "طلبك",
+          directToWhatsapp: "مباشرة إلى واتساب",
+          yourNamePlaceholder: "الاسم الكريم *",
+          deliveryAddressPlaceholder: "منطقة التوصيل / العنوان أو استلام *",
+          totalItemsLabel: "إجمالي الأصناف",
+          sendWhatsappOrderBtn: "إرسال الطلب عبر واتساب",
+          deleteBtn: "حذف",
+          secretIngredientsBadge: "المكونات السرية (للمدير فقط)",
+          editRecipeBtn: "تعديل / الوصفة",
+          customizableBadge: "قابل للتخصيص",
+          customizeOrderBtn: "خصص واطلب",
+          emptyBagTitle: "سلة الطلبات فارغة",
+          emptyBagDesc: "اضغط على أي طبق في القائمة لإضافته هنا.",
+          shareCopiedLink: "تم نسخ رابط المشاركة!",
+          shareSandboxCopied: "تم نسخ نص الدعوة وواتساب (بدون رابط blob). ارفع ملف index.html أونلاين للحصول على رابط دائم.",
+          shareModalTitle: "مشاركة موقع coo_king",
+          shareModalSubtitle: "انسخ رابط القائمة، أو شاركه اختيارياً عبر واتساب، أو انشره أونلاين",
+          shareLinkFieldLabel: "رابط الموقع أو دعوة القائمة",
+          copyLinkBtn: "نسخ الرابط / الدعوة",
+          optionalWhatsappBtn: "مشاركة عبر واتساب",
+          hostingGuideTitle: "كيفية نشر index.html ليتمكن أي هاتف من الفتح وتسجيل الدخول",
+          backupTitle: "نسخ احتياطي للقائمة والأجهزة الأخرى",
+          backupDesc: "تخزين المتصفح (localStorage) يبقى على هذا الجهاز والمتصفح فقط. انشر index.html أونلاين لرابط مشترك، أو صدّر/استورد نسخة JSON لنقل الأطباق بين الأجهزة.",
+          exportJsonBtn: "تصدير القائمة (JSON)",
+          importJsonBtn: "استيراد القائمة (JSON)",
+          cat_All: "كل القائمة",
+          cat_Breakfast: "الفطور",
+          cat_Lunch: "الغداء",
+          cat_Dinner: "العشاء",
+          "cat_Desserts, Sweet & Cakes": "الحلويات والكيك",
+          cat_Drinks: "المشروبات",
+          cat_Salad: "السلطات"
+        },
+        ml: {
+          topWhatsappLabel: "വാട്സാപ്പ് വഴി നേരിട്ടുള്ള ഓർഡറുകൾ:",
+          guestView: "കസ്റ്റമർ മെനു വ്യൂ",
+          brandTagline: "വീട്ടിലുണ്ടാക്കിയ രുചികൾ",
+          searchPlaceholder: "ഭക്ഷണം തിരയുക (ഉദാ: Rigag, Karak, Salad)...",
+          shareMenu: "ഷെയർ",
+          addDish: "വിഭവം ചേർക്കുക",
+          orderBtn: "ഓർഡർ",
+          login: "ലോഗിൻ",
+          admin: "അഡ്മിൻ",
+          heroBadge: "ഓർഡർ അനുസരിച്ച് ഫ്രഷ് ആയി തയ്യാറാക്കുന്നത്",
+          heroTitle: "ഞങ്ങളുടെ അടുക്കളയിൽ തയ്യാറാക്കിയത്, നിങ്ങളുടെ വീട്ടിലേക്ക്.",
+          heroSubtitle: "ബ്രേക്ക്‌ഫാസ്റ്റ്, ലഞ്ച്, ഡിന്നർ, ഡെസേർട്ട്സ്, ഡ്രിങ്ക്സ് & സലാഡ് എന്നിവ കാണുക. Rigag പോലുള്ള തിരഞ്ഞെടുത്ത വിഭവങ്ങളിൽ മുട്ട, ചീസ്, ചിപ്സ് എന്നിവ ചേർത്ത് വാട്സാപ്പിലേക്ക് ഓർഡർ ചെയ്യാം.",
+          heroWelcomeTitle: "coo_king-ലേക്ക് സ്വാഗതം",
+          heroWelcomeDesc: "വേഗത്തിൽ ഓർഡർ ചെയ്യാൻ ഇമെയിൽ വഴി ലോഗിൻ ചെയ്യുക, അല്ലെങ്കിൽ അഡ്മിൻ മോഡ് തുറക്കുക.",
+          signInRegister: "ലോഗിൻ / രജിസ്റ്റർ",
+          adminKitchenMode: "അഡ്മിൻ കിച്ചൺ മോഡ്",
+          heroAdminDesc: "ചേരുവകളും (Ingredients) റെസിപ്പിയും നിങ്ങൾക്ക് മാത്രമേ കാണാൻ കഴിയൂ. കസ്റ്റമർമാർക്ക് ഫോട്ടോയും കസ്റ്റം ഓപ്ഷനുകളും മാത്രമേ കാണൂ.",
+          uploadNewDish: "പുതിയ വിഭവം അപ്‌ലോഡ് ചെയ്യുക",
+          customerAccount: "കസ്റ്റമർ അക്കൗണ്ട്",
+          reviewAndOrder: "ഓർഡർ പരിശോധിക്കുക",
+          allMenuItems: "എല്ലാ വിഭവങ്ങളും",
+          menuSubtitle: "ഓർഡറിലേക്ക് ചേർക്കാനോ കസ്റ്റമൈസ് ചെയ്യാനോ വിഭവം തിരഞ്ഞെടുക്കുക",
+          dishSingular: "വിഭവം",
+          dishPlural: "വിഭവങ്ങൾ",
+          noDishesFound: "വിഭവങ്ങളൊന്നും കണ്ടെത്തിയില്ല",
+          noDishesDesc: "മറ്റൊരു വിഭാഗം തിരഞ്ഞെടുക്കുകയോ സെർച്ച് മാറ്റുകയോ ചെയ്യുക.",
+          showAllDishes: "എല്ലാ വിഭവങ്ങളും കാണിക്കുക",
+          whatsappDirectLabel: "വാട്സാപ്പ് ഓർഡറുകൾ:",
+          adminOnlySecretTitle: "അഡ്മിന് മാത്രം: ചേരുവകളും റെസിപ്പിയും",
+          ingredientsLabel: "ചേരുവകൾ (Ingredients):",
+          recipeLabel: "തയ്യാറാക്കുന്ന വിധം (Recipe):",
+          customizeDishLabel: "ഇഷ്ടാനുസരണം മാറ്റങ്ങൾ വരുത്തുക (Add-ons)",
+          specialInstructionsLabel: "പ്രത്യേക നിർദ്ദേശങ്ങൾ (Optional)",
+          specialInstructionsPlaceholder: "ഉദാ: നല്ല ക്രിസ്പി ആയിരിക്കണം, എരിവ് കുറവ്...",
+          addToOrderBtn: "ഓർഡറിലേക്ക് ചേർക്കുക",
+          kitchenStudio: "കിച്ചൺ സ്റ്റുഡിയോ",
+          addNewDishModalTitle: "പുതിയ വിഭവം ചേർക്കുക",
+          editDishModalTitle: "വിഭവം എഡിറ്റ് ചെയ്യുക",
+          foodPhotoLabel: "ഭക്ഷണത്തിന്റെ ഫോട്ടോ (മെനുവിൽ കാണുന്നത്)",
+          choosePhotoBtn: "ഫോണിൽ നിന്ന് ഫോട്ടോ തിരഞ്ഞെടുക്കുക",
+          photoUrlPlaceholder: "അല്ലെങ്കിൽ ഫോട്ടോ ലിങ്ക് നൽകുക...",
+          dishNameLabel: "വിഭവത്തിന്റെ പേര് *",
+          menuCategoryLabel: "മെനു പേജ് / വിഭാഗം *",
+          publicDescLabel: "വിഭവത്തെക്കുറിച്ചുള്ള വിവരണം",
+          allowCustomToggleLabel: "ഈ വിഭവത്തിന് കസ്റ്റമൈസേഷൻ അനുവദിക്കുക",
+          customOptionsBuilderTitle: "കസ്റ്റമർ കസ്റ്റമൈസേഷൻ ഓപ്ഷനുകൾ",
+          addOptionBtn: "ഓപ്ഷൻ ചേർക്കുക",
+          customOptionsHint: "ഉദാ: മുട്ട, ചീസ്, ചിപ്സ്, തേൻ",
+          privateRecipeSectionTitle: "രഹസ്യ ചേരുവകളും റെസിപ്പിയും (അഡ്മിന് മാത്രം - കസ്റ്റമർമാർക്ക് കാണില്ല)",
+          privateIngredientsLabel: "ചേരുവകൾ (Private)",
+          privateCookingStepsLabel: "പാചക രീതി / റെസിപ്പി (Private)",
+          cancelBtn: "റദ്ദാക്കുക",
+          saveToMenuBtn: "മെനുവിൽ സേവ് ചെയ്യുക",
+          accountWord: "അക്കൗണ്ട്",
+          signInSubtitle: "ഇമെയിലും പാസ്‌വേഡും ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക",
+          ownerAccessTitle: "കിച്ചൺ ഉടമ / അഡ്മിൻ പ്രവേശനം",
+          ownerAccessDesc: "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യാനും മെനു മാറ്റാനും രഹസ്യ റെസിപ്പി കാണാനും അഡ്മിൻ മോഡ് സഹായിക്കുന്നു.",
+          adminPinPlaceholder: "അഡ്മിൻ പിൻ (8522)",
+          unlockAdminBtn: "അഡ്മിൻ തുറക്കുക",
+          switchToCustomerBtn: "കസ്റ്റമർ വ്യൂവിലേക്ക് മാറുക",
+          signOutBtn: "ലോഗ് ഔട്ട്",
+          signInTab: "ലോഗിൻ",
+          createAccountTab: "പുതിയ അക്കൗണ്ട്",
+          emailLabel: "ഇമെയിൽ വിലാസം",
+          passwordLabel: "പാസ്‌വേഡ്",
+          passwordPlaceholder: "പാസ്‌വേഡ് നൽകുക",
+          iAmAdminCheck: "ഞാൻ കിച്ചൺ അഡ്മിൻ (ഉടമ) ആണ്",
+          yourOrderTitle: "നിങ്ങളുടെ ഓർഡർ",
+          directToWhatsapp: "നേരിട്ട് വാട്സാപ്പിലേക്ക്",
+          yourNamePlaceholder: "നിങ്ങളുടെ പേര് *",
+          deliveryAddressPlaceholder: "സ്ഥലം / അഡ്രസ്സ് അല്ലെങ്കിൽ പിക്കപ്പ് *",
+          totalItemsLabel: "ആകെ വിഭവങ്ങൾ",
+          sendWhatsappOrderBtn: "വാട്സാപ്പിൽ ഓർഡർ അയക്കുക",
+          deleteBtn: "നീക്കം ചെയ്യുക",
+          secretIngredientsBadge: "രഹസ്യ ചേരുവകൾ (അഡ്മിന് മാത്രം)",
+          editRecipeBtn: "എഡിറ്റ് / റെസിപ്പി",
+          customizableBadge: "കസ്റ്റമൈസ് ചെയ്യാം",
+          customizeOrderBtn: "കസ്റ്റമൈസ് & ഓർഡർ",
+          emptyBagTitle: "ഓർഡർ ബാഗ് കാലിയാണ്",
+          emptyBagDesc: "മെനുവിലെ ഏതെങ്കിലും വിഭവത്തിൽ ക്ലിക്ക് ചെയ്ത് ഓർഡറിലേക്ക് ചേർക്കുക.",
+          shareCopiedLink: "ഷെയർ ലിങ്ക് കോപ്പി ചെയ്തു!",
+          shareSandboxCopied: "മെനു വിവരങ്ങളും വാട്സാപ്പ് സന്ദേശവും കോപ്പി ചെയ്തു (blob ലിങ്ക് ഒഴിവാക്കി). സ്ഥിരമായ ലിങ്കിനായി index.html ഓൺലൈനിൽ ഹോസ്റ്റ് ചെയ്യുക.",
+          shareModalTitle: "coo_king വെബ്സൈറ്റ് ഷെയർ ചെയ്യുക",
+          shareModalSubtitle: "ലിങ്ക് കോപ്പി ചെയ്യുക, വേണമെങ്കിൽ വാട്സാപ്പിൽ അയക്കുക, അല്ലെങ്കിൽ ഓൺലൈനിൽ പബ്ലിഷ് ചെയ്യുക",
+          shareLinkFieldLabel: "വെബ്സൈറ്റ് ലിങ്ക് അല്ലെങ്കിൽ മെനു സന്ദേശം",
+          copyLinkBtn: "ലിങ്ക് / സന്ദേശം കോപ്പി ചെയ്യുക",
+          optionalWhatsappBtn: "വാട്സാപ്പിൽ ഷെയർ ചെയ്യുക",
+          hostingGuideTitle: "ഏത് മൊബൈലിലും തുറക്കാനും ലോഗിൻ ചെയ്യാനും index.html പബ്ലിഷ് ചെയ്യുന്ന വിധം",
+          backupTitle: "മെനു ബാക്കപ്പ് & മറ്റ് ഡിവൈസുകൾ",
+          backupDesc: "ബ്രൗസർ സ്റ്റോറേജ് (localStorage) ഈ ഫോണിലും ബ്രൗസറിലും മാത്രമായിരിക്കും. പൊതു ലിങ്കിനായി index.html ഓൺലൈനിൽ പബ്ലിഷ് ചെയ്യുക, അല്ലെങ്കിൽ JSON ബാക്കപ്പ് എക്സ്പോർട്ട്/ഇമ്പോർട്ട് ചെയ്യുക.",
+          exportJsonBtn: "മെനു എക്സ്പോർട്ട് (JSON)",
+          importJsonBtn: "മെനു ഇമ്പോർട്ട് (JSON)",
+          cat_All: "എല്ലാ മെനുവും",
+          cat_Breakfast: "ബ്രേക്ക്‌ഫാസ്റ്റ്",
+          cat_Lunch: "ലഞ്ച്",
+          cat_Dinner: "ഡിന്നർ",
+          "cat_Desserts, Sweet & Cakes": "ഡെസേർട്ട്സ്, സ്വീറ്റ് & കേക്ക്",
+          cat_Drinks: "ഡ്രിങ്ക്സ്",
+          cat_Salad: "സലാഡ്"
+        },
+        hi: {
+          topWhatsappLabel: "व्हाट्सएप के माध्यम से सीधे किचन ऑर्डर:",
+          guestView: "ग्राहक मेनू दृश्य",
+          brandTagline: "घर का बना और ताज़ा",
+          searchPlaceholder: "व्यंजन खोजें (जैसे Rigag, Karak, Salad)...",
+          shareMenu: "शेयर",
+          addDish: "डिश जोड़ें",
+          orderBtn: "ऑर्डर",
+          login: "लॉगिन",
+          admin: "एडमिन",
+          heroBadge: "ऑर्डर पर ताज़ा तैयार किया गया",
+          heroTitle: "हमारी रसोई में प्यार से बना, सीधे आपके दरवाजे तक।",
+          heroSubtitle: "ब्रेकफास्ट, लंच, डिनर, डेज़र्ट, ड्रिंक्स और सलाद देखें। Rigag जैसे चुनिंदा व्यंजनों में अंडा, चीज़ या चिप्स जोड़कर सीधे व्हाट्सएप पर ऑर्डर भेजें।",
+          heroWelcomeTitle: "coo_king में आपका स्वागत है",
+          heroWelcomeDesc: "तेज़ी से ऑर्डर करने के लिए ईमेल से साइन इन करें, या एडमिन किचन मोड खोलें।",
+          signInRegister: "साइन इन / रजिस्टर",
+          adminKitchenMode: "एडमिन किचन मोड",
+          heroAdminDesc: "गुप्त सामग्री और रेसिपी केवल आपको दिखाई देंगी। ग्राहकों को केवल फोटो और कस्टमाइज़ेशन दिखेंगे।",
+          uploadNewDish: "नई डिश अपलोड करें",
+          customerAccount: "ग्राहक खाता",
+          reviewAndOrder: "ऑर्डर देखें और भेजें",
+          allMenuItems: "सभी मेनू आइटम",
+          menuSubtitle: "व्हाट्सएप ऑर्डर में जोड़ने या चुनिंदा व्यंजन कस्टमाइज़ करने के लिए चुनें",
+          dishSingular: "डिश",
+          dishPlural: "व्यंजन",
+          noDishesFound: "कोई व्यंजन नहीं मिला",
+          noDishesDesc: "दूसरी श्रेणी चुनें या खोज फ़िल्टर हटाएँ।",
+          showAllDishes: "सभी व्यंजन दिखाएँ",
+          whatsappDirectLabel: "व्हाट्सएप डायरेक्ट ऑर्डर:",
+          adminOnlySecretTitle: "केवल एडमिन के लिए: सामग्री और रेसिपी",
+          ingredientsLabel: "सामग्री (Ingredients):",
+          recipeLabel: "बनाने की विधि (Recipe):",
+          customizeDishLabel: "अपनी डिश कस्टमाइज़ करें (वैकल्पिक)",
+          specialInstructionsLabel: "विशेष निर्देश (वैकल्पिक)",
+          specialInstructionsPlaceholder: "जैसे: ज़्यादा क्रिस्पी, कम मसालेदार...",
+          addToOrderBtn: "ऑर्डर में जोड़ें",
+          kitchenStudio: "किचन स्टूडियो",
+          addNewDishModalTitle: "मेनू में नई डिश जोड़ें",
+          editDishModalTitle: "डिश और रेसिपी संपादित करें",
+          foodPhotoLabel: "भोजन की फोटो (पब्लिक मेनू पर दिखेगी)",
+          choosePhotoBtn: "डिवाइस से फोटो चुनें",
+          photoUrlPlaceholder: "या इमेज URL पेस्ट करें...",
+          dishNameLabel: "डिश का नाम *",
+          menuCategoryLabel: "मेनू पेज / श्रेणी *",
+          publicDescLabel: "ग्राहकों के लिए विवरण",
+          allowCustomToggleLabel: "इस डिश के लिए कस्टमाइज़ेशन की अनुमति दें",
+          customOptionsBuilderTitle: "ग्राहक कस्टमाइज़ेशन विकल्प (Add-ons)",
+          addOptionBtn: "विकल्प जोड़ें",
+          customOptionsHint: "जैसे: अंडा, चीज़, चिप्स, शहद",
+          privateRecipeSectionTitle: "गुप्त सामग्री और रेसिपी (केवल एडमिन - ग्राहकों से छिपा हुआ)",
+          privateIngredientsLabel: "सामग्री सूची (निजी)",
+          privateCookingStepsLabel: "खाना पकाने की रेसिपी (निजी)",
+          cancelBtn: "रद्द करें",
+          saveToMenuBtn: "मेनू में सहेजें",
+          accountWord: "खाता",
+          signInSubtitle: "ईमेल और पासवर्ड से साइन इन करें",
+          ownerAccessTitle: "किचन मालिक / एडमिन एक्सेस",
+          ownerAccessDesc: "एडमिन मोड से आप फोटो अपलोड कर सकते हैं, मेनू बदल सकते हैं और गुप्त रेसिपी देख सकते हैं।",
+          adminPinPlaceholder: "एडमिन पिन (8522)",
+          unlockAdminBtn: "एडमिन अनलॉक करें",
+          switchToCustomerBtn: "ग्राहक दृश्य पर स्विच करें",
+          signOutBtn: "साइन आउट",
+          signInTab: "साइन इन",
+          createAccountTab: "खाता बनाएँ",
+          emailLabel: "ईमेल पता",
+          passwordLabel: "पासवर्ड",
+          passwordPlaceholder: "पासवर्ड दर्ज करें",
+          iAmAdminCheck: "मैं किचन एडमिन (मालिक) हूँ",
+          yourOrderTitle: "आपका ऑर्डर",
+          directToWhatsapp: "सीधे व्हाट्सएप पर",
+          yourNamePlaceholder: "आपका नाम *",
+          deliveryAddressPlaceholder: "डिलीवरी पता या पिकअप *",
+          totalItemsLabel: "कुल आइटम",
+          sendWhatsappOrderBtn: "व्हाट्सएप पर ऑर्डर भेजें",
+          deleteBtn: "हटाएँ",
+          secretIngredientsBadge: "गुप्त सामग्री (केवल एडमिन)",
+          editRecipeBtn: "एडिट / रेसिपी",
+          customizableBadge: "कस्टमाइज़ करें",
+          customizeOrderBtn: "कस्टमाइज़ और ऑर्डर",
+          emptyBagTitle: "आपका ऑर्डर बैग खाली है",
+          emptyBagDesc: "कस्टमाइज़ करने और जोड़ने के लिए मेनू में किसी भी डिश पर टैप करें।",
+          shareCopiedLink: "शेयर करने योग्य लिंक कॉपी हो गया!",
+          shareSandboxCopied: "मेनू और व्हाट्सएप संदेश कॉपी हो गया (blob: लिंक नहीं)। स्थायी लिंक के लिए index.html को ऑनलाइन होस्ट करें।",
+          shareModalTitle: "coo_king वेबसाइट शेयर करें",
+          shareModalSubtitle: "लिंक कॉपी करें, वैकल्पिक रूप से व्हाट्सएप पर भेजें, या ऑनलाइन प्रकाशित करें",
+          shareLinkFieldLabel: "वेबसाइट लिंक या मेनू आमंत्रण",
+          copyLinkBtn: "लिंक / आमंत्रण कॉपी करें",
+          optionalWhatsappBtn: "व्हाट्सएप पर शेयर करें",
+          hostingGuideTitle: "किसी भी मोबाइल पर खोलने और लॉगिन करने के लिए index.html कैसे प्रकाशित करें",
+          backupTitle: "मेनू बैकअप और अन्य डिवाइस",
+          backupDesc: "ब्राउज़र स्टोरेज (localStorage) इसी डिवाइस और ब्राउज़र में रहता है। साझा लिंक के लिए index.html को ऑनलाइन प्रकाशित करें, या डिवाइस के बीच डिश ले जाने के लिए JSON एक्सपोर्ट/इंपोर्ट करें।",
+          exportJsonBtn: "मेनू एक्सपोर्ट (JSON)",
+          importJsonBtn: "मेनू इम्पोर्ट (JSON)",
+          cat_All: "सभी मेनू",
+          cat_Breakfast: "ब्रेकफास्ट",
+          cat_Lunch: "लंच",
+          cat_Dinner: "डिनर",
+          "cat_Desserts, Sweet & Cakes": "डेज़र्ट, मिठाई और केक",
+          cat_Drinks: "ड्रिंक्स",
+          cat_Salad: "सलाद"
         }
-      );
-    } catch (err) {
-      syncStatus.textContent = I18N[currentLang].fallback;
-    }
-
-    function unlockAdmin() {
-      if (isAdmin) {
-        adminPanel.classList.toggle("hidden");
-        return true;
-      }
-      const pin = prompt("Enter Admin PIN:");
-      if (pin === ADMIN_PIN) {
-        isAdmin = true;
-        adminModeBadge.classList.remove("hidden");
-        adminPanel.classList.remove("hidden");
-        renderAdminList();
-        return true;
-      }
-      if (pin !== null) alert("Incorrect Admin PIN.");
-      return false;
-    }
-
-    adminBtn.addEventListener("click", unlockAdmin);
-    addDishQuickBtn.addEventListener("click", () => {
-      if (unlockAdmin()) {
-        adminPanel.classList.remove("hidden");
-        document.getElementById("newDishName").focus();
-      }
-    });
-
-    addDishForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!isAdmin && !unlockAdmin()) return;
-      const name = document.getElementById("newDishName").value.trim();
-      const price = parseFloat(document.getElementById("newDishPrice").value);
-      const category = document.getElementById("newDishCat").value;
-      const image = document.getElementById("newDishImg").value.trim();
-      const desc = document.getElementById("newDishDesc").value.trim();
-      if (!name || isNaN(price)) return;
-
-      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString().slice(-4);
-      const dishObj = {
-        name,
-        price,
-        category,
-        image,
-        desc,
-        customizable: /rigag/i.test(name)
       };
 
-      if (dbRef) {
-        dbRef.child(id).set(dishObj);
-      } else {
-        dishes.push({ id, ...dishObj });
-        renderAll();
+      function makeDishSvg(bg1, bg2, emoji, label) {
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">' +
+          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="' + bg1 + '"/><stop offset="100%" stop-color="' + bg2 + '"/>' +
+          '</linearGradient></defs>' +
+          '<rect width="600" height="360" fill="url(#g)"/>' +
+          '<circle cx="300" cy="155" r="85" fill="rgba(255,255,255,0.18)"/>' +
+          '<text x="300" y="182" font-size="84" text-anchor="middle">' + emoji + '</text>' +
+          '<text x="300" y="295" font-family="Georgia,serif" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="middle">' + label + '</text>' +
+          '</svg>';
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
       }
-      addDishForm.reset();
-    });
 
-    function removeDish(id) {
-      if (!isAdmin && !unlockAdmin()) return;
-      if (dbRef) {
-        dbRef.child(id).remove();
-      } else {
-        dishes = dishes.filter((d) => d.id !== id);
-        renderAll();
-      }
-    }
+      var DEFAULT_DISHES = [
+        {
+          id: "dish_rigag",
+          name: "Traditional Emirati Rigag",
+          category: "Breakfast",
+          description: "Crispy golden flatbread baked fresh on the hot tava. Customize with Egg, Cheese, Chips, or Honey!",
+          imageUrl: makeDishSvg("#B45309", "#78350F", "🥞", "Traditional Rigag"),
+          allowCustom: true,
+          addons: [
+            { name: "Egg (മുട്ട / بيض)" },
+            { name: "Cream Cheese (ചീസ് / جبن)" },
+            { name: "Oman Chips (ചിപ്സ് / بطاطس)" },
+            { name: "Natural Honey (തേൻ / عسل)" }
+          ],
+          ingredients: "2 cups Whole Wheat Flour (Atta), 1.75 cups Water, 1/2 tsp Salt, 1 tbsp Ghee.",
+          recipe: "1. Whisk flour, salt, and water into a smooth batter.\n2. Spread thinly onto a hot griddle.\n3. Crack egg or spread cheese and crushed chips on top, fold, and serve hot."
+        },
+        {
+          id: "dish_machboos",
+          name: "Spiced Chicken Machboos",
+          category: "Lunch",
+          description: "Fragrant basmati rice slow-cooked with tender spiced chicken, loomi, saffron, and caramelized onions.",
+          imageUrl: makeDishSvg("#9A3412", "#431407", "🍛", "Chicken Machboos"),
+          allowCustom: false,
+          addons: [],
+          ingredients: "1 whole Chicken, 3 cups Basmati Rice, 2 Dried Limes (Loomi), Bzar spice mix, Saffron, Onions.",
+          recipe: "1. Saute onions and whole spices until golden.\n2. Simmer chicken with Bzar and loomi.\n3. Cook soaked basmati rice in the spiced broth with saffron."
+        },
+        {
+          id: "dish_grill",
+          name: "Charcoal Mixed Grill Platter",
+          category: "Dinner",
+          description: "Juicy marinated chicken tikka, lamb kebab, and shish tawook served with garlic toum and warm bread.",
+          imageUrl: makeDishSvg("#7F1D1D", "#292524", "🍢", "Charcoal Mixed Grill"),
+          allowCustom: true,
+          addons: [
+            { name: "Extra Garlic Toum" },
+            { name: "Spicy Chili Paste" }
+          ],
+          ingredients: "Chicken breast cubes, Minced lamb, Yogurt, Lemon juice, Paprika, Cumin, Garlic paste, Olive oil.",
+          recipe: "1. Marinate meats for 4 hours.\n2. Skewer and grill over hot charcoal turning evenly.\n3. Serve hot with garlic sauce."
+        },
+        {
+          id: "dish_saffron_cake",
+          name: "Saffron Milk Cake (Tres Leches)",
+          category: "Desserts, Sweet & Cakes",
+          description: "Soft vanilla sponge soaked in rich saffron-cardamom milk, topped with whipped cream and pistachios.",
+          imageUrl: makeDishSvg("#D97706", "#92400E", "🍰", "Saffron Milk Cake"),
+          allowCustom: false,
+          addons: [],
+          ingredients: "4 Eggs, 1 cup Flour, Baking powder, Evaporated milk, Condensed milk, Heavy cream, Saffron, Cardamom.",
+          recipe: "1. Bake sponge cake at 175°C for 25 mins.\n2. Pour warm saffron-cardamom three-milk blend over cake.\n3. Chill and top with whipped cream."
+        },
+        {
+          id: "dish_karak",
+          name: "Signature Saffron Karak Chai",
+          category: "Drinks",
+          description: "Authentic slow-brewed Assam tea simmered with evaporated milk, crushed green cardamom, and saffron.",
+          imageUrl: makeDishSvg("#854D0E", "#3F2305", "☕", "Saffron Karak Chai"),
+          allowCustom: true,
+          addons: [
+            { name: "Less Sugar" },
+            { name: "Ginger Infusion" }
+          ],
+          ingredients: "Loose Assam black tea, Crushed cardamom pods, Saffron strands, Evaporated milk, Sugar.",
+          recipe: "1. Boil water with tea leaves, sugar, and cardamom for 5 mins.\n2. Add evaporated milk and saffron, simmer until rich caramel color."
+        },
+        {
+          id: "dish_fattoush",
+          name: "Fresh Avocado & Pomegranate Fattoush",
+          category: "Salad",
+          description: "Crisp romaine lettuce, cherry tomatoes, cucumber, avocado, pomegranate seeds, and sumac pita crisps.",
+          imageUrl: makeDishSvg("#15803D", "#14532D", "🥗", "Avocado Fattoush"),
+          allowCustom: false,
+          addons: [],
+          ingredients: "Romaine lettuce, Cucumber, Cherry tomatoes, Avocado, Pomegranate seeds, Mint, Sumac, Olive oil.",
+          recipe: "1. Toss chopped fresh vegetables with mint.\n2. Whisk olive oil, lemon juice, sumac, and pomegranate molasses and toss before serving."
+        }
+      ];
 
-    categoryRow.addEventListener("click", (e) => {
-      const btn = e.target.closest(".cat-pill");
-      if (!btn) return;
-      document.querySelectorAll(".cat-pill").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      selectedCategory = btn.dataset.cat;
-      renderMenu();
-    });
-
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderMenu();
-    });
-
-    orderSummaryToggle.addEventListener("click", () => {
-      orderDrawer.classList.toggle("hidden");
-    });
-
-    shareBtn.addEventListener("click", async () => {
-      const url = window.location.href;
-      if (navigator.share) {
+      function readStorage(key, fallback) {
         try {
-          await navigator.share({ title: "coo_king Menu", url });
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      var savedSession = readStorage(STORAGE_SESSION, null);
+      var state = {
+        lang: localStorage.getItem(STORAGE_LANG) || "en",
+        dishes: readStorage(STORAGE_MENU, null) || DEFAULT_DISHES.slice(),
+        selectedCat: "All",
+        search: "",
+        userEmail: savedSession && savedSession.email ? savedSession.email : "",
+        isAdmin: savedSession && savedSession.role === "admin",
+        cart: [],
+        activeDish: null,
+        detailQty: 1,
+        detailAddons: [],
+        uploadedPhoto: "",
+        authTab: "login"
+      };
+
+      function t(key) {
+        var dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+        return dict[key] || TRANSLATIONS.en[key] || key;
+      }
+
+      function tCat(catId) {
+        return t("cat_" + catId);
+      }
+
+      function escHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var box = document.getElementById("toastBox");
+        box.textContent = msg;
+        box.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          box.classList.remove("show");
+        }, 3000);
+      }
+
+      function applyLanguage(lang) {
+        state.lang = TRANSLATIONS[lang] ? lang : "en";
+        try { localStorage.setItem(STORAGE_LANG, state.lang); } catch (e) {}
+        document.getElementById("languageSelect").value = state.lang;
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var k = nodes[i].getAttribute("data-i18n");
+          if (k) nodes[i].textContent = t(k);
+        }
+
+        var pNodes = document.querySelectorAll("[data-i18n-placeholder]");
+        for (var j = 0; j < pNodes.length; j++) {
+          var pk = pNodes[j].getAttribute("data-i18n-placeholder");
+          if (pk) pNodes[j].placeholder = t(pk);
+        }
+
+        document.getElementById("categoryHeading").textContent =
+          state.selectedCat === "All" ? t("allMenuItems") : tCat(state.selectedCat);
+
+        updateRoleUI();
+        renderCategoryTabs();
+        renderMenuGrid();
+      }
+
+      function updateRoleUI() {
+        var badge = document.getElementById("roleBadge");
+        var authLabel = document.getElementById("authBtnLabel");
+        var addBtn = document.getElementById("adminAddDishBtn");
+        var heroGuest = document.getElementById("heroGuestBox");
+        var heroAdmin = document.getElementById("heroAdminBox");
+        var heroCust = document.getElementById("heroCustomerBox");
+
+        if (state.isAdmin) {
+          badge.className = "role-badge admin";
+          badge.textContent = "👑 " + t("adminKitchenMode");
+          authLabel.textContent = t("admin");
+          addBtn.classList.remove("hidden");
+          heroGuest.classList.add("hidden");
+          heroCust.classList.add("hidden");
+          heroAdmin.classList.remove("hidden");
+        } else if (state.userEmail) {
+          badge.className = "role-badge customer";
+          badge.textContent = "👤 " + state.userEmail;
+          authLabel.textContent = state.userEmail.split("@")[0];
+          addBtn.classList.add("hidden");
+          heroGuest.classList.add("hidden");
+          heroAdmin.classList.add("hidden");
+          heroCust.classList.remove("hidden");
+          document.getElementById("heroCustomerEmail").textContent = state.userEmail;
+        } else {
+          badge.className = "role-badge";
+          badge.textContent = t("guestView");
+          authLabel.textContent = t("login");
+          addBtn.classList.add("hidden");
+          heroAdmin.classList.add("hidden");
+          heroCust.classList.add("hidden");
+          heroGuest.classList.remove("hidden");
+        }
+
+        var profView = document.getElementById("authProfileView");
+        var formView = document.getElementById("authFormView");
+        if (state.userEmail) {
+          formView.classList.add("hidden");
+          profView.classList.remove("hidden");
+          document.getElementById("profileEmailText").textContent = state.userEmail;
+          var pTag = document.getElementById("profileRoleTag");
+          if (state.isAdmin) {
+            pTag.className = "role-badge admin";
+            pTag.textContent = t("adminKitchenMode");
+            document.getElementById("unlockAdminRow").classList.add("hidden");
+            document.getElementById("switchCustomerBtn").classList.remove("hidden");
+          } else {
+            pTag.className = "role-badge customer";
+            pTag.textContent = t("customerAccount");
+            document.getElementById("unlockAdminRow").classList.remove("hidden");
+            document.getElementById("switchCustomerBtn").classList.add("hidden");
+          }
+        } else {
+          profView.classList.add("hidden");
+          formView.classList.remove("hidden");
+        }
+      }
+
+      function renderCategoryTabs() {
+        var wrap = document.getElementById("categoryTabs");
+        var html = "";
+        for (var i = 0; i < CATEGORIES.length; i++) {
+          var c = CATEGORIES[i];
+          var activeCls = state.selectedCat === c.id ? " active" : "";
+          html += '<button type="button" class="cat-tab' + activeCls + '" data-cat="' + escHtml(c.id) + '">' +
+            c.icon + ' ' + escHtml(tCat(c.id)) + '</button>';
+        }
+        wrap.innerHTML = html;
+
+        var btns = wrap.querySelectorAll(".cat-tab");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].addEventListener("click", function () {
+            state.selectedCat = this.getAttribute("data-cat");
+            document.getElementById("categoryHeading").textContent =
+              state.selectedCat === "All" ? t("allMenuItems") : tCat(state.selectedCat);
+            renderCategoryTabs();
+            renderMenuGrid();
+          });
+        }
+      }
+
+      function renderMenuGrid() {
+        var grid = document.getElementById("menuGrid");
+        var empty = document.getElementById("emptyState");
+        var pill = document.getElementById("dishCountPill");
+
+        var filtered = [];
+        var q = state.search.toLowerCase().trim();
+        for (var i = 0; i < state.dishes.length; i++) {
+          var d = state.dishes[i];
+          var matchCat = state.selectedCat === "All" || d.category === state.selectedCat;
+          var matchQ = !q ||
+            (d.name && d.name.toLowerCase().indexOf(q) !== -1) ||
+            (d.description && d.description.toLowerCase().indexOf(q) !== -1) ||
+            (d.category && d.category.toLowerCase().indexOf(q) !== -1);
+          if (matchCat && matchQ) filtered.push(d);
+        }
+
+        pill.textContent = filtered.length + " " + (filtered.length === 1 ? t("dishSingular") : t("dishPlural"));
+
+        if (filtered.length === 0) {
+          grid.classList.add("hidden");
+          empty.classList.remove("hidden");
           return;
-        } catch (_) {}
+        }
+
+        empty.classList.add("hidden");
+        grid.classList.remove("hidden");
+
+        var html = "";
+        for (var k = 0; k < filtered.length; k++) {
+          var item = filtered[k];
+          var isCustomizable = Boolean(item.allowCustom && item.addons && item.addons.length > 0);
+          html += '<article class="dish-card">';
+          html += '<div class="dish-img-wrap" data-open-id="' + escHtml(item.id) + '">';
+          html += '<img class="dish-img" src="' + escHtml(item.imageUrl) + '" alt="' + escHtml(item.name) + '" />';
+          html += '<span class="dish-cat-tag">' + escHtml(tCat(item.category)) + '</span>';
+          if (isCustomizable) {
+            html += '<span class="dish-custom-tag">&#10024; ' + escHtml(t("customizableBadge")) + '</span>';
+          }
+          html += '</div>';
+
+          html += '<div class="dish-body">';
+          html += '<h3 class="dish-name" data-open-id="' + escHtml(item.id) + '">' + escHtml(item.name) + '</h3>';
+          html += '<p class="dish-desc">' + escHtml(item.description || "") + '</p>';
+
+          /* SECRET INGREDIENTS & RECIPE: ONLY RENDERED WHEN LOGGED IN AS ADMIN */
+          if (state.isAdmin) {
+            html += '<div class="admin-secret-card">';
+            html += '<div class="admin-secret-header">&#128274; ' + escHtml(t("secretIngredientsBadge")) + '</div>';
+            html += '<div class="admin-secret-text"><strong>' + escHtml(t("ingredientsLabel")) + '</strong> ' + escHtml(item.ingredients || "—") + '</div>';
+            html += '<div class="admin-secret-text" style="margin-bottom:0;"><strong>' + escHtml(t("recipeLabel")) + '</strong> ' + escHtml(item.recipe || "—") + '</div>';
+            html += '</div>';
+
+            html += '<div class="admin-card-actions">';
+            html += '<button type="button" class="btn-edit-dish" data-edit-id="' + escHtml(item.id) + '">&#9998; ' + escHtml(t("editRecipeBtn")) + '</button>';
+            html += '<button type="button" class="btn-del-dish" data-del-id="' + escHtml(item.id) + '">&#128465;</button>';
+            html += '</div>';
+          }
+
+          if (isCustomizable) {
+            html += '<button type="button" class="btn-order-card" data-open-id="' + escHtml(item.id) + '">';
+            html += '<span>&#9881;</span>';
+            html += '<span>' + escHtml(t("customizeOrderBtn")) + '</span>';
+            html += '</button>';
+          } else {
+            html += '<button type="button" class="btn-order-card" data-quick-add-id="' + escHtml(item.id) + '">';
+            html += '<span>+</span>';
+            html += '<span>' + escHtml(t("addToOrderBtn")) + '</span>';
+            html += '</button>';
+          }
+          html += '</div></article>';
+        }
+
+        grid.innerHTML = html;
+
+        var openTriggers = grid.querySelectorAll("[data-open-id]");
+        for (var a = 0; a < openTriggers.length; a++) {
+          openTriggers[a].addEventListener("click", function () {
+            openDishDetail(this.getAttribute("data-open-id"));
+          });
+        }
+
+        var quickAddTriggers = grid.querySelectorAll("[data-quick-add-id]");
+        for (var qIdx = 0; qIdx < quickAddTriggers.length; qIdx++) {
+          quickAddTriggers[qIdx].addEventListener("click", function () {
+            var id = this.getAttribute("data-quick-add-id");
+            for (var m = 0; m < state.dishes.length; m++) {
+              if (state.dishes[m].id === id) {
+                addDishToCart(state.dishes[m].name, 1, "", "");
+                break;
+              }
+            }
+          });
+        }
+
+        if (state.isAdmin) {
+          var editBtns = grid.querySelectorAll("[data-edit-id]");
+          for (var b = 0; b < editBtns.length; b++) {
+            editBtns[b].addEventListener("click", function () {
+              openAdminDishModal(this.getAttribute("data-edit-id"));
+            });
+          }
+
+          var delBtns = grid.querySelectorAll("[data-del-id]");
+          for (var c = 0; c < delBtns.length; c++) {
+            delBtns[c].addEventListener("click", function () {
+              var id = this.getAttribute("data-del-id");
+              askConfirm("Delete Dish", "Remove this dish from your coo_king menu?", function () {
+                state.dishes = state.dishes.filter(function (x) { return x.id !== id; });
+                writeStorage(STORAGE_MENU, state.dishes);
+                renderMenuGrid();
+                showToast("Dish removed.");
+              });
+            });
+          }
+        }
       }
-      navigator.clipboard?.writeText(url);
-      alert("Link copied: " + url);
-    });
 
-    sendWhatsappBtn.addEventListener("click", () => {
-      if (!cart.length) {
-        alert("Please add at least one dish to your order.");
-        return;
+      /* Dish Detail & Customization Modal */
+      function openDishDetail(dishId) {
+        var dish = null;
+        for (var i = 0; i < state.dishes.length; i++) {
+          if (state.dishes[i].id === dishId) { dish = state.dishes[i]; break; }
+        }
+        if (!dish) return;
+
+        state.activeDish = dish;
+        state.detailQty = 1;
+        state.detailAddons = [];
+
+        document.getElementById("detailCatTag").textContent = tCat(dish.category);
+        document.getElementById("detailImg").src = dish.imageUrl;
+        document.getElementById("detailName").textContent = dish.name;
+        document.getElementById("detailDesc").textContent = dish.description || "";
+        document.getElementById("detailNoteInput").value = "";
+        document.getElementById("detailQtyVal").textContent = "1";
+
+        var secretBox = document.getElementById("detailSecretBox");
+        if (state.isAdmin) {
+          secretBox.classList.remove("hidden");
+          document.getElementById("detailIngredients").textContent = dish.ingredients || "—";
+          document.getElementById("detailRecipe").textContent = dish.recipe || "—";
+        } else {
+          secretBox.classList.add("hidden");
+        }
+
+        var addonsWrap = document.getElementById("detailAddonsWrap");
+        var addonsList = document.getElementById("detailAddonsList");
+        var isCustomizable = Boolean(dish.allowCustom && dish.addons && dish.addons.length > 0);
+        if (isCustomizable) {
+          addonsWrap.classList.remove("hidden");
+          var aHtml = "";
+          for (var j = 0; j < dish.addons.length; j++) {
+            var ad = dish.addons[j];
+            aHtml += '<label class="addon-option" data-idx="' + j + '">' +
+              '<span class="addon-left"><input type="checkbox" data-idx="' + j + '" /> ' + escHtml(ad.name) + '</span>' +
+              '</label>';
+          }
+          addonsList.innerHTML = aHtml;
+
+          var checks = addonsList.querySelectorAll("input[type='checkbox']");
+          for (var k = 0; k < checks.length; k++) {
+            checks[k].addEventListener("change", function () {
+              var idx = Number(this.getAttribute("data-idx"));
+              var parent = this.closest(".addon-option");
+              if (this.checked) {
+                parent.classList.add("checked");
+                state.detailAddons.push(dish.addons[idx]);
+              } else {
+                parent.classList.remove("checked");
+                state.detailAddons = state.detailAddons.filter(function (x) {
+                  return x.name !== dish.addons[idx].name;
+                });
+              }
+            });
+          }
+        } else {
+          addonsWrap.classList.add("hidden");
+          addonsList.innerHTML = "";
+        }
+
+        document.getElementById("detailModal").classList.add("open");
       }
-      let grandTotal = 0;
-      const lines = cart.map((item) => {
-        const sub = item.qty * item.unitPrice;
-        grandTotal += sub;
-        let line = `• ${item.name} x${item.qty} (${sub.toFixed(2)} AED)`;
-        if (item.addons.length) line += ` [${item.addons.join(", ")}]`;
-        if (item.note) line += ` - Note: ${item.note}`;
-        return line;
-      });
 
-      const message = encodeURIComponent(
-        `Hello coo_king (+971 50 891 8522),\nNew Order:\n\n${lines.join("\n")}\n\nTotal: ${grandTotal.toFixed(2)} AED`
-      );
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
-    });
+      /* Admin Add / Edit Dish Modal */
+      function addAdminAddonRow(nameVal) {
+        var container = document.getElementById("adminAddonsRows");
+        var row = document.createElement("div");
+        row.className = "admin-addon-row";
+        row.innerHTML =
+          '<input type="text" class="form-input addon-n" placeholder="Option (e.g. Egg / Cheese / Chips)" value="' + escHtml(nameVal || "") + '" />' +
+          '<button type="button" class="btn-del-dish">&times;</button>';
+        row.querySelector("button").addEventListener("click", function () {
+          row.remove();
+        });
+        container.appendChild(row);
+      }
 
-    langSelect.addEventListener("change", (e) => setLanguage(e.target.value));
+      function syncCustomBuilderVisibility() {
+        var toggle = document.getElementById("allowCustomToggle");
+        var body = document.getElementById("customBuilderBody");
+        if (toggle.checked) {
+          body.classList.remove("hidden");
+        } else {
+          body.classList.add("hidden");
+        }
+      }
 
-    renderAll();
+      function openAdminDishModal(editId) {
+        if (!state.isAdmin) return;
+        state.uploadedPhoto = "";
+        document.getElementById("dishPhotoFile").value = "";
+        document.getElementById("adminAddonsRows").innerHTML = "";
+
+        var preview = document.getElementById("adminPhotoPreview");
+        var placeholder = document.getElementById("adminPhotoPlaceholder");
+        var customToggle = document.getElementById("allowCustomToggle");
+
+        if (editId) {
+          var dish = null;
+          for (var i = 0; i < state.dishes.length; i++) {
+            if (state.dishes[i].id === editId) { dish = state.dishes[i]; break; }
+          }
+          if (!dish) return;
+          document.getElementById("adminDishModalTitle").textContent = t("editDishModalTitle");
+          document.getElementById("editDishId").value = dish.id;
+          document.getElementById("dishNameField").value = dish.name;
+          document.getElementById("dishCatField").value = dish.category;
+          document.getElementById("dishDescField").value = dish.description || "";
+          document.getElementById("dishIngredientsField").value = dish.ingredients || "";
+          document.getElementById("dishRecipeField").value = dish.recipe || "";
+          document.getElementById("dishPhotoUrl").value = dish.imageUrl.indexOf("data:") === 0 ? "" : dish.imageUrl;
+          state.uploadedPhoto = dish.imageUrl;
+          preview.src = dish.imageUrl;
+          preview.classList.remove("hidden");
+          placeholder.classList.add("hidden");
+
+          var hasCustom = Boolean(dish.allowCustom && dish.addons && dish.addons.length > 0);
+          customToggle.checked = hasCustom;
+          syncCustomBuilderVisibility();
+
+          if (dish.addons && dish.addons.length > 0) {
+            for (var j = 0; j < dish.addons.length; j++) {
+              addAdminAddonRow(dish.addons[j].name);
+            }
+          } else {
+            addAdminAddonRow("");
+          }
+        } else {
+          document.getElementById("adminDishModalTitle").textContent = t("addNewDishModalTitle");
+          document.getElementById("editDishId").value = "";
+          document.getElementById("adminDishForm").reset();
+          preview.classList.add("hidden");
+          placeholder.classList.remove("hidden");
+          customToggle.checked = false;
+          syncCustomBuilderVisibility();
+          addAdminAddonRow("Egg (മുട്ട / بيض)");
+          addAdminAddonRow("Cheese (ചീസ് / جبن)");
+          addAdminAddonRow("Chips (ചിപ്സ് / بطاطس)");
+        }
+
+        document.getElementById("adminDishModal").classList.add("open");
+      }
+
+      /* Compress Photo Upload with Canvas */
+      function handlePhotoUpload(file) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var canvas = document.createElement("canvas");
+            var maxDim = 640;
+            var w = img.width;
+            var h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            state.uploadedPhoto = canvas.toDataURL("image/jpeg", 0.78);
+            var preview = document.getElementById("adminPhotoPreview");
+            preview.src = state.uploadedPhoto;
+            preview.classList.remove("hidden");
+            document.getElementById("adminPhotoPlaceholder").classList.add("hidden");
+            showToast("Photo uploaded!");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      /* Cart & WhatsApp Order (Price-Free) */
+      function addDishToCart(name, qty, addonsText, note) {
+        for (var i = 0; i < state.cart.length; i++) {
+          if (state.cart[i].name === name && state.cart[i].addonsText === addonsText && state.cart[i].note === note) {
+            state.cart[i].qty += qty;
+            updateCartUI();
+            showToast("Added to your order!");
+            return;
+          }
+        }
+        state.cart.push({
+          name: name,
+          qty: qty,
+          addonsText: addonsText || "",
+          note: note || ""
+        });
+        updateCartUI();
+        showToast("Added to your order!");
+      }
+
+      function updateCartUI() {
+        var totalQty = 0;
+        for (var i = 0; i < state.cart.length; i++) {
+          totalQty += state.cart[i].qty;
+        }
+        document.getElementById("cartBadge").textContent = String(totalQty);
+        document.getElementById("cartTotalItemsText").textContent = String(totalQty);
+
+        var list = document.getElementById("cartItemsList");
+        if (state.cart.length === 0) {
+          list.innerHTML = '<div style="text-align:center; padding: 40px 10px;">' +
+            '<div style="font-size:36px; margin-bottom:8px;">&#128717;</div>' +
+            '<strong>' + escHtml(t("emptyBagTitle")) + '</strong>' +
+            '<p style="font-size:12px; color:#78716C; margin-top:4px;">' + escHtml(t("emptyBagDesc")) + '</p>' +
+            '</div>';
+          return;
+        }
+
+        var html = "";
+        for (var j = 0; j < state.cart.length; j++) {
+          var ci = state.cart[j];
+          html += '<div class="cart-item">';
+          html += '<div class="cart-item-top"><span>' + escHtml(ci.name) + '</span><span>&times;' + ci.qty + '</span></div>';
+          if (ci.addonsText) {
+            html += '<div class="cart-item-meta">+ ' + escHtml(ci.addonsText) + '</div>';
+          }
+          if (ci.note) {
+            html += '<div class="cart-item-meta">Note: ' + escHtml(ci.note) + '</div>';
+          }
+          html += '<div class="cart-item-bottom">';
+          html += '<div class="qty-control" style="padding:2px;">' +
+            '<button type="button" class="qty-btn" style="width:28px;height:28px;" data-cminus="' + j + '">-</button>' +
+            '<span style="min-width:24px;text-align:center;font-weight:700;font-size:13px;">' + ci.qty + '</span>' +
+            '<button type="button" class="qty-btn" style="width:28px;height:28px;" data-cplus="' + j + '">+</button>' +
+            '</div>';
+          html += '<button type="button" style="color:#DC2626;font-size:12px;font-weight:700;" data-crem="' + j + '">' + escHtml(t("deleteBtn")) + '</button>';
+          html += '</div></div>';
+        }
+        list.innerHTML = html;
+
+        var minusBtns = list.querySelectorAll("[data-cminus]");
+        for (var a = 0; a < minusBtns.length; a++) {
+          minusBtns[a].addEventListener("click", function () {
+            var idx = Number(this.getAttribute("data-cminus"));
+            if (state.cart[idx].qty > 1) state.cart[idx].qty--;
+            else state.cart.splice(idx, 1);
+            updateCartUI();
+          });
+        }
+        var plusBtns = list.querySelectorAll("[data-cplus]");
+        for (var b = 0; b < plusBtns.length; b++) {
+          plusBtns[b].addEventListener("click", function () {
+            var idx = Number(this.getAttribute("data-cplus"));
+            state.cart[idx].qty++;
+            updateCartUI();
+          });
+        }
+        var remBtns = list.querySelectorAll("[data-crem]");
+        for (var c = 0; c < remBtns.length; c++) {
+          remBtns[c].addEventListener("click", function () {
+            var idx = Number(this.getAttribute("data-crem"));
+            state.cart.splice(idx, 1);
+            updateCartUI();
+          });
+        }
+      }
+
+      function sendOrderToWhatsApp() {
+        if (state.cart.length === 0) {
+          showToast("Please add at least one dish to your order.");
+          return;
+        }
+        var custName = document.getElementById("custNameInput").value.trim() || "Customer";
+        var custAddr = document.getElementById("custAddressInput").value.trim() || "Not specified";
+
+        var lines = [
+          "*New Order — coo_king*",
+          "Customer: " + custName,
+          "Location/Note: " + custAddr,
+          "------------------------"
+        ];
+        for (var i = 0; i < state.cart.length; i++) {
+          var item = state.cart[i];
+          var line = (i + 1) + ". " + item.name + " x" + item.qty;
+          if (item.addonsText) line += "\n   Add-ons: " + item.addonsText;
+          if (item.note) line += "\n   Note: " + item.note;
+          lines.push(line);
+        }
+        lines.push("------------------------");
+
+        var waUrl = "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(lines.join("\n"));
+        window.open(waUrl, "_blank");
+      }
+
+      /* Confirmation Dialog Helper */
+      function askConfirm(title, msg, onYes) {
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmMsg").textContent = msg;
+        var modal = document.getElementById("confirmModal");
+        modal.classList.add("open");
+
+        var yesBtn = document.getElementById("confirmYesBtn");
+        var noBtn = document.getElementById("confirmNoBtn");
+
+        function cleanup() {
+          modal.classList.remove("open");
+          yesBtn.removeEventListener("click", handleYes);
+          noBtn.removeEventListener("click", handleNo);
+        }
+        function handleYes() { cleanup(); onYes(); }
+        function handleNo() { cleanup(); }
+
+        yesBtn.addEventListener("click", handleYes);
+        noBtn.addEventListener("click", handleNo);
+      }
+
+      /* Wire All Events Safely */
+      function initEvents() {
+        function getShareContext() {
+          var currentHref = "";
+          try {
+            currentHref = String(window.location.href || "");
+          } catch (e) {
+            currentHref = "";
+          }
+
+          var isSandboxOrBlob =
+            !currentHref ||
+            currentHref.indexOf("blob:") === 0 ||
+            currentHref.indexOf("about:") === 0 ||
+            currentHref.indexOf("data:") === 0 ||
+            currentHref.indexOf("file:") === 0 ||
+            currentHref.indexOf("srcdoc") !== -1;
+
+          var isPublicHttp = /^https?:\/\//i.test(currentHref) && !isSandboxOrBlob;
+
+          var inviteMessage = isPublicHttp
+            ? "Check out coo_king Menu & Order on WhatsApp (+971 50 891 8522): " + currentHref
+            : "coo_king Menu & WhatsApp Ordering (+971 50 891 8522) — Host index.html on GitHub Pages, Netlify Drop, or Vercel to get a public website link.";
+
+          return {
+            isPublicHttp: isPublicHttp,
+            publicUrl: isPublicHttp ? currentHref : "",
+            fieldValue: isPublicHttp ? currentHref : inviteMessage,
+            inviteMessage: inviteMessage
+          };
+        }
+
+        function openShareModal() {
+          var ctx = getShareContext();
+          var linkField = document.getElementById("shareLinkField");
+          var statusTitle = document.getElementById("shareEnvStatusTitle");
+          var statusDesc = document.getElementById("shareEnvStatusDesc");
+
+          linkField.value = ctx.fieldValue;
+
+          if (ctx.isPublicHttp) {
+            statusTitle.textContent = "Public Link Ready";
+            statusDesc.textContent = "Your website is running on a public http/https URL. Share this link with customers so they can open it on other mobiles.";
+          } else {
+            statusTitle.textContent = "Preview / Sandbox Link Notice";
+            statusDesc.textContent = "You are inside a temporary preview/sandbox (no public URL yet; blob: links are never shared). Publish index.html on Netlify Drop, GitHub Pages, or Vercel so any mobile can open the website and log in.";
+          }
+
+          document.getElementById("shareModal").classList.add("open");
+        }
+
+        function copyTextFallback(textToCopy) {
+          try {
+            var inp = document.createElement("textarea");
+            inp.value = textToCopy;
+            inp.setAttribute("readonly", "");
+            inp.style.position = "fixed";
+            inp.style.opacity = "0";
+            document.body.appendChild(inp);
+            inp.select();
+            document.execCommand("copy");
+            document.body.removeChild(inp);
+            return true;
+          } catch (err) {
+            return false;
+          }
+        }
+
+        document.getElementById("languageSelect").addEventListener("change", function () {
+          applyLanguage(this.value);
+        });
+
+        document.getElementById("brandHomeBtn").addEventListener("click", function () {
+          state.selectedCat = "All";
+          state.search = "";
+          document.getElementById("searchInput").value = "";
+          document.getElementById("categoryHeading").textContent = t("allMenuItems");
+          renderCategoryTabs();
+          renderMenuGrid();
+        });
+
+        document.getElementById("searchInput").addEventListener("input", function () {
+          state.search = this.value;
+          renderMenuGrid();
+        });
+
+        document.getElementById("resetFilterBtn").addEventListener("click", function () {
+          state.selectedCat = "All";
+          state.search = "";
+          document.getElementById("searchInput").value = "";
+          document.getElementById("categoryHeading").textContent = t("allMenuItems");
+          renderCategoryTabs();
+          renderMenuGrid();
+        });
+
+        document.getElementById("shareMenuBtn").addEventListener("click", function () {
+          openShareModal();
+        });
+
+        document.getElementById("closeShareModalBtn").addEventListener("click", function () {
+          document.getElementById("shareModal").classList.remove("open");
+        });
+
+        document.getElementById("copyShareLinkBtn").addEventListener("click", function () {
+          var ctx = getShareContext();
+          var textToCopy = document.getElementById("shareLinkField").value || ctx.fieldValue;
+          copyTextFallback(textToCopy);
+          if (ctx.isPublicHttp && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(ctx.publicUrl).catch(function () {});
+          }
+          showToast(ctx.isPublicHttp ? t("shareCopiedLink") : t("shareSandboxCopied"));
+        });
+
+        document.getElementById("optionalWhatsappShareBtn").addEventListener("click", function () {
+          var ctx = getShareContext();
+          var waShareUrl = "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(ctx.inviteMessage);
+          window.open(waShareUrl, "_blank", "noopener,noreferrer");
+        });
+
+        /* Menu Backup Export / Import (JSON) */
+        document.getElementById("exportMenuBtn").addEventListener("click", function () {
+          var payload = JSON.stringify({
+            app: "coo_king",
+            exportedAt: new Date().toISOString(),
+            dishes: state.dishes
+          }, null, 2);
+
+          copyTextFallback(payload);
+          var area = document.getElementById("backupJsonArea");
+          area.value = payload;
+          area.classList.remove("hidden");
+
+          try {
+            var blob = new Blob([payload], { type: "application/json" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "coo_king-menu-backup.json";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          } catch (e) {}
+
+          showToast("Menu JSON exported & copied!");
+        });
+
+        document.getElementById("importMenuFile").addEventListener("change", function () {
+          var file = this.files && this.files[0];
+          if (!file) return;
+          var inputEl = this;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              var parsed = JSON.parse(String(ev.target.result || "{}"));
+              var importedDishes = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.dishes) ? parsed.dishes : null);
+              if (!importedDishes || importedDishes.length === 0) {
+                showToast("Invalid menu JSON file.");
+                return;
+              }
+              state.dishes = importedDishes;
+              writeStorage(STORAGE_MENU, state.dishes);
+              renderMenuGrid();
+              showToast("Menu imported (" + importedDishes.length + " dishes)!");
+            } catch (err) {
+              showToast("Could not read JSON backup.");
+            }
+            inputEl.value = "";
+          };
+          reader.readAsText(file);
+        });
+
+        /* Detail Modal Controls */
+        document.getElementById("closeDetailBtn").addEventListener("click", function () {
+          document.getElementById("detailModal").classList.remove("open");
+        });
+        document.getElementById("detailMinusBtn").addEventListener("click", function () {
+          if (state.detailQty > 1) {
+            state.detailQty--;
+            document.getElementById("detailQtyVal").textContent = String(state.detailQty);
+          }
+        });
+        document.getElementById("detailPlusBtn").addEventListener("click", function () {
+          state.detailQty++;
+          document.getElementById("detailQtyVal").textContent = String(state.detailQty);
+        });
+        document.getElementById("detailAddOrderBtn").addEventListener("click", function () {
+          if (!state.activeDish) return;
+          var names = [];
+          for (var i = 0; i < state.detailAddons.length; i++) {
+            names.push(state.detailAddons[i].name);
+          }
+          addDishToCart(
+            state.activeDish.name,
+            state.detailQty,
+            names.join(", "),
+            document.getElementById("detailNoteInput").value.trim()
+          );
+          document.getElementById("detailModal").classList.remove("open");
+        });
+
+        /* Admin Add/Edit Dish Controls */
+        document.getElementById("adminAddDishBtn").addEventListener("click", function () {
+          openAdminDishModal(null);
+        });
+        document.getElementById("heroAddDishBtn").addEventListener("click", function () {
+          openAdminDishModal(null);
+        });
+        document.getElementById("closeAdminDishBtn").addEventListener("click", function () {
+          document.getElementById("adminDishModal").classList.remove("open");
+        });
+        document.getElementById("cancelAdminDishBtn").addEventListener("click", function () {
+          document.getElementById("adminDishModal").classList.remove("open");
+        });
+        document.getElementById("allowCustomToggle").addEventListener("change", syncCustomBuilderVisibility);
+        document.getElementById("addAddonRowBtn").addEventListener("click", function () {
+          addAdminAddonRow("");
+        });
+        document.getElementById("dishPhotoFile").addEventListener("change", function () {
+          if (this.files && this.files[0]) handlePhotoUpload(this.files[0]);
+        });
+        document.getElementById("adminDishForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!state.isAdmin) return;
+
+          var allowCustom = document.getElementById("allowCustomToggle").checked;
+          var addons = [];
+          if (allowCustom) {
+            var rows = document.querySelectorAll("#adminAddonsRows .admin-addon-row");
+            for (var i = 0; i < rows.length; i++) {
+              var n = rows[i].querySelector(".addon-n").value.trim();
+              if (n) addons.push({ name: n });
+            }
+          }
+
+          var nameVal = document.getElementById("dishNameField").value.trim();
+          var catVal = document.getElementById("dishCatField").value;
+          var descVal = document.getElementById("dishDescField").value.trim();
+          var ingVal = document.getElementById("dishIngredientsField").value.trim();
+          var recVal = document.getElementById("dishRecipeField").value.trim();
+          var urlVal = document.getElementById("dishPhotoUrl").value.trim();
+
+          var imgFinal = state.uploadedPhoto || urlVal || makeDishSvg("#D97706", "#292524", "🍽️", nameVal);
+          var editId = document.getElementById("editDishId").value;
+
+          if (editId) {
+            for (var j = 0; j < state.dishes.length; j++) {
+              if (state.dishes[j].id === editId) {
+                state.dishes[j] = {
+                  id: editId,
+                  name: nameVal,
+                  category: catVal,
+                  description: descVal,
+                  imageUrl: imgFinal,
+                  allowCustom: allowCustom && addons.length > 0,
+                  addons: addons,
+                  ingredients: ingVal,
+                  recipe: recVal
+                };
+                break;
+              }
+            }
+            showToast("Dish & secret recipe updated!");
+          } else {
+            state.dishes.unshift({
+              id: "dish_" + Date.now(),
+              name: nameVal,
+              category: catVal,
+              description: descVal,
+              imageUrl: imgFinal,
+              allowCustom: allowCustom && addons.length > 0,
+              addons: addons,
+              ingredients: ingVal,
+              recipe: recVal
+            });
+            showToast("New dish added to coo_king!");
+          }
+
+          writeStorage(STORAGE_MENU, state.dishes);
+          renderMenuGrid();
+          document.getElementById("adminDishModal").classList.remove("open");
+        });
+
+        /* Auth Modal Controls (Instant Local Email/Password Fallback) */
+        function openAuth() {
+          document.getElementById("authErrorBox").style.display = "none";
+          updateRoleUI();
+          document.getElementById("authModal").classList.add("open");
+        }
+        document.getElementById("authOpenBtn").addEventListener("click", openAuth);
+        document.getElementById("heroLoginBtn").addEventListener("click", openAuth);
+        document.getElementById("closeAuthBtn").addEventListener("click", function () {
+          document.getElementById("authModal").classList.remove("open");
+        });
+
+        document.getElementById("tabSignIn").addEventListener("click", function () {
+          state.authTab = "login";
+          this.classList.add("active");
+          document.getElementById("tabRegister").classList.remove("active");
+          document.getElementById("authSubmitBtn").textContent = t("signInTab");
+        });
+        document.getElementById("tabRegister").addEventListener("click", function () {
+          state.authTab = "register";
+          this.classList.add("active");
+          document.getElementById("tabSignIn").classList.remove("active");
+          document.getElementById("authSubmitBtn").textContent = t("createAccountTab");
+        });
+
+        document.getElementById("adminCheck").addEventListener("change", function () {
+          var box = document.getElementById("adminPinBox");
+          if (this.checked) box.classList.remove("hidden");
+          else box.classList.add("hidden");
+        });
+
+        document.getElementById("authForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var errBox = document.getElementById("authErrorBox");
+          errBox.style.display = "none";
+
+          var email = document.getElementById("authEmailInput").value.trim().toLowerCase();
+          var pass = document.getElementById("authPassInput").value;
+          var wantsAdmin = document.getElementById("adminCheck").checked;
+          var pin = document.getElementById("authPinInput").value.trim();
+
+          if (wantsAdmin && pin !== ADMIN_PIN) {
+            errBox.textContent = "Invalid Admin PIN. Enter 8522 for Admin access.";
+            errBox.style.display = "block";
+            return;
+          }
+
+          var users = readStorage(STORAGE_USERS, {});
+          var existing = users[email];
+
+          if (state.authTab === "register") {
+            if (existing && existing.password !== pass) {
+              errBox.textContent = "Account already exists. Please Sign In.";
+              errBox.style.display = "block";
+              return;
+            }
+            users[email] = { password: pass, role: wantsAdmin ? "admin" : "customer" };
+            writeStorage(STORAGE_USERS, users);
+          } else {
+            if (existing && existing.password !== pass) {
+              errBox.textContent = "Incorrect password. Try again.";
+              errBox.style.display = "block";
+              return;
+            }
+            if (!existing) {
+              users[email] = { password: pass, role: wantsAdmin ? "admin" : "customer" };
+              writeStorage(STORAGE_USERS, users);
+            } else if (wantsAdmin) {
+              users[email].role = "admin";
+              writeStorage(STORAGE_USERS, users);
+            }
+          }
+
+          var finalRole = wantsAdmin ? "admin" : (users[email].role || "customer");
+          state.userEmail = email;
+          state.isAdmin = finalRole === "admin";
+          writeStorage(STORAGE_SESSION, { email: email, role: finalRole });
+
+          updateRoleUI();
+          renderMenuGrid();
+          document.getElementById("authModal").classList.remove("open");
+          showToast(state.isAdmin ? "Welcome Admin! Secret recipes unlocked." : "Signed in as " + email);
+        });
+
+        document.getElementById("unlockAdminBtn").addEventListener("click", function () {
+          var pin = document.getElementById("profilePinInput").value.trim();
+          if (pin !== ADMIN_PIN) {
+            showToast("Incorrect PIN. Enter 8522.");
+            return;
+          }
+          state.isAdmin = true;
+          writeStorage(STORAGE_SESSION, { email: state.userEmail, role: "admin" });
+          document.getElementById("profilePinInput").value = "";
+          updateRoleUI();
+          renderMenuGrid();
+          showToast("Admin Mode Unlocked!");
+        });
+
+        document.getElementById("switchCustomerBtn").addEventListener("click", function () {
+          state.isAdmin = false;
+          writeStorage(STORAGE_SESSION, { email: state.userEmail, role: "customer" });
+          updateRoleUI();
+          renderMenuGrid();
+          showToast("Switched to Customer View");
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", function () {
+          state.userEmail = "";
+          state.isAdmin = false;
+          try { localStorage.removeItem(STORAGE_SESSION); } catch (e) {}
+          updateRoleUI();
+          renderMenuGrid();
+          document.getElementById("authModal").classList.remove("open");
+          showToast("Signed out.");
+        });
+
+        /* Cart Drawer Controls */
+        function openCart() {
+          updateCartUI();
+          document.getElementById("cartDrawer").classList.add("open");
+        }
+        document.getElementById("cartOpenBtn").addEventListener("click", openCart);
+        document.getElementById("heroCartBtn").addEventListener("click", openCart);
+        document.getElementById("closeCartBtn").addEventListener("click", function () {
+          document.getElementById("cartDrawer").classList.remove("open");
+        });
+        document.getElementById("sendWaBtn").addEventListener("click", sendOrderToWhatsApp);
+      }
+
+      /* Immediate Boot */
+      try {
+        initEvents();
+        applyLanguage(state.lang);
+        updateCartUI();
+      } catch (bootErr) {
+        console.error("Boot error:", bootErr);
+      }
+    })();
   </script>
 </body>
 </html>
